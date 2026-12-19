@@ -1,26 +1,25 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8" />
-    <title>Art Grants</title>
-    <script>
-      // GitHub Pages SPA redirect
-      // When someone visits /2026/my-slug directly, GH Pages serves this 404 page.
-      // We store the path and redirect to index.html, which picks it up.
-      var path = window.location.pathname;
-      // Links in the first mails lacked the year.
-      if (/^\/(?!\d{4}\/?$)[a-z0-9_-]+\/?$/.test(path)) path = '/2026' + path;
-      var search = window.location.search;
-      var hash = window.location.hash;
-      sessionStorage.setItem('spa-redirect', path + search + hash);
-      var base = path.replace(/\/\d{4}\/[^/]+\/?$/, '');
-      // If the path didn't match the expected /year/slug pattern, redirect to root
-      // to avoid an infinite loop (e.g. links missing the year prefix)
-      if (base === path || base === path.replace(/\/?$/, '')) {
-        base = '/';
-      }
-      window.location.replace(window.location.origin + base);
-    </script>
-  </head>
-  <body></body>
+<!doctype html>
+<html lang="en" data-api="https://elsewhere-art.jonasjohansson.se">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src https://elsewhere-art.jonasjohansson.se; img-src 'self' https://elsewhere-art.jonasjohansson.se data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Art Grants</title>
+<meta name="description" content="Browse and submit art grant proposals for Elsewhere.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Art Grants">
+<meta property="og:description" content="Browse and submit art grant proposals for Elsewhere.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://elsewhere-art.jonasjohansson.se" crossorigin>
+<link rel="preload" href="/fonts/inter/Inter-VariableFont_opsz,wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/inter/fonts.css?v=05427794">
+<link rel="stylesheet" href="/css/base.css?v=05427794">
+<link rel="stylesheet" href="/css/look.css?v=05427794">
+<script type="module" src="/js/main.js?v=05427794"></script>
+</head>
+<body>
+<div id="app"></div>
+<noscript><p>This page needs JavaScript.</p></noscript>
+</body>
 </html>

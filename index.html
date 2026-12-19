@@ -1,130 +1,25 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0" />
-    <title>Art Grants</title>
-    <meta name="description" content="Browse and submit art grant proposals. A platform for artists to share project ideas and track funding status." />
-    <meta property="og:title" content="Art Grants" />
-    <meta property="og:description" content="Browse and submit art grant proposals." />
-    <meta property="og:type" content="website" />
-    <script>
-      // Set base href so relative asset paths work on deep SPA routes
-      var base = document.createElement('base');
-      // Strip /year/slug deep route to get the directory base for relative assets
-      var path = window.location.pathname;
-      var stripped = path.replace(/\/\d{4}\/[^/]+\/?$/, '/');
-      // Slug-only fallback (no trailing slash) — strip last segment to get directory
-      if (stripped === path && !path.endsWith('/')) {
-        stripped = path.replace(/[^/]*$/, '');
-      }
-      base.href = stripped;
-      document.head.appendChild(base);
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="css/main.css?v=4" />
-  </head>
-  <body class="is-loading">
-    <div class="preloader" id="preloader">
-      <div class="preloader-spinner"></div>
-    </div>
-    <div class="page-wrap">
-      <header class="hero-header">
-        <p class="hero-tagline">Elsewhere Burn 2026</p>
-        <h1 class="hero-title">Art Grants</h1>
-      </header>
-
-      <div class="layout">
-        <aside class="sidebar">
-          <section class="intro">
-            <p>
-              This platform displays art grant proposals.
-              <span id="submit" hidden>Browse proposals or <a id="submit-link" class="inline-link">submit your own</a>.</span>
-              Artists and the art team
-              <a
-                href="https://elsewhere-art.jonasjohansson.se/login"
-                class="inline-link"
-                >log in here</a
-              >. Read more about the event at
-              <a
-                href="https://nobodies.team/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-link"
-                >nobodies.team</a
-              >.
-            </p>
-            <p class="intro-count"><span id="proposal-count">0/0</span> proposals listed.</p>
-          </section>
-          <section
-            class="controls"
-            aria-label="Filters, sort and search">
-            <div
-              class="year-filters"
-              role="group"
-              aria-label="Filter by year"
-              id="year-filters-container">
-            </div>
-            <div class="sort-search-row">
-              <div class="sort-control">
-                <label for="sort-select">Sort</label>
-                <select id="sort-select">
-                  <option value="">Newest first</option>
-                  <option value="oldest">Oldest first</option>
-                  <option value="title-asc">Title A → Z</option>
-                  <option value="title-desc">Title Z → A</option>
-                  <option value="year-asc">Year ↑</option>
-                  <option value="year-desc">Year ↓</option>
-                  <option value="category">Category</option>
-                </select>
-              </div>
-              <div class="search-control">
-                <label for="search-input">Search</label>
-                <input
-                  type="text"
-                  id="search-input"
-                  placeholder="Search..."
-                  aria-label="Search proposals" />
-              </div>
-            </div>
-          </section>
-        </aside>
-
-        <main class="content" aria-label="Proposals">
-          <div
-            id="loading"
-            class="loading"
-            role="status"
-            aria-live="polite">
-            <div class="spinner" aria-hidden="true"></div>
-            <p>Loading proposals...</p>
-          </div>
-          <div
-            id="error"
-            class="error"
-            role="alert"
-            style="display: none"></div>
-          <div id="proposals-list"></div>
-        </main>
-      </div>
-    </div>
-    <script>
-      // Pick up SPA redirect from 404.html (GitHub Pages)
-      (function () {
-        var redirect = sessionStorage.getItem('spa-redirect');
-        if (redirect) {
-          sessionStorage.removeItem('spa-redirect');
-          history.replaceState(null, '', redirect);
-        }
-      })();
-    </script>
-    <script
-      type="module"
-      src="js/main.js"></script>
-  </body>
+<!doctype html>
+<html lang="en" data-api="https://elsewhere-art.jonasjohansson.se">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src https://elsewhere-art.jonasjohansson.se; img-src 'self' https://elsewhere-art.jonasjohansson.se data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Art Grants</title>
+<meta name="description" content="Browse and submit art grant proposals for Elsewhere.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Art Grants">
+<meta property="og:description" content="Browse and submit art grant proposals for Elsewhere.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://elsewhere-art.jonasjohansson.se" crossorigin>
+<link rel="preload" href="/fonts/inter/Inter-VariableFont_opsz,wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/inter/fonts.css?v=05427794">
+<link rel="stylesheet" href="/css/base.css?v=05427794">
+<link rel="stylesheet" href="/css/look.css?v=05427794">
+<script type="module" src="/js/main.js?v=05427794"></script>
+</head>
+<body>
+<div id="app"></div>
+<noscript><p>This page needs JavaScript.</p></noscript>
+</body>
 </html>
