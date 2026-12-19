@@ -120,7 +120,8 @@ main.narrow h1, main.profile h1 { margin-bottom: 8px; }
 .projects td:first-child, .projects th:first-child { width: 240px; }
 
 /* the art team's table */
-.review-bar { display: grid; grid-template-columns: 1fr 2fr 1fr auto; gap: 8px; }
+.review-bar { display: grid; grid-template-columns: 1fr 2fr 1fr auto auto; gap: 8px; }
+.review-bar [aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
 .review-bar > * { width: 100%; justify-content: center; }
 .review .count { display: flex; justify-content: space-between; }
 .review-table { table-layout: fixed; min-width: 1200px; }
@@ -129,7 +130,7 @@ main.narrow h1, main.profile h1 { margin-bottom: 8px; }
 .review-table td { padding: 6px 10px; vertical-align: top; line-height: 1.35; }
 .review-table tbody tr td:not(.c-art) { padding-top: 10px; }
 .review-table .c-art { width: 270px; } .review-table .c-kind { width: 150px; } .review-table .c-num { width: 92px; text-align: right; } .review-table .c-date { width: 108px; }
-.review-table .c-escort { width: 120px; } .review-table .c-score { width: 78px; } .review-table .c-decision { width: 128px; } .review-table .c-shown { width: 88px; }
+.review-table .c-escort { width: 148px; } .review-table .c-score { width: 78px; } .review-table .c-decision { width: 128px; } .review-table .c-shown { width: 88px; }
 .review-table .c-art a { display: grid; grid-template-columns: 64px 1fr; gap: 10px; }
 .review-table .c-art img, .review-table .noimg { width: 64px; height: 48px; object-fit: cover; background: var(--surface-2); display: block; border-radius: var(--radius); }
 .review-table .c-art span > span { display: block; }
@@ -161,6 +162,6 @@ body[data-trial] { padding-bottom: 32px; }
   main:not(.layout, .project-page) { padding: 24px 32px 48px; }
   .project-title { font-size: 24px; }
   .detail-text { padding: 20px 12px; }
-  .review-bar { grid-template-columns: 1fr 1fr; }
+  .review-bar { grid-template-columns: 1fr 1fr; } .review-bar #r-csv { grid-column: 1 / -1; }
   .guide > header, .guide > section { grid-template-columns: minmax(0, 1fr); }
 }
