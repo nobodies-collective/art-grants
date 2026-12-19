@@ -14,8 +14,7 @@
   .controls,
   .intro,
   .spinner,
-  .error,
-  .chat-section {
+  .error {
     display: none !important;
   }
 

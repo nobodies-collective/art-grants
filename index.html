@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="css/main.css?v=3" />
+      href="css/main.css?v=4" />
   </head>
   <body class="is-loading">
     <div class="preloader" id="preloader">
@@ -43,14 +43,13 @@
         <aside class="sidebar">
           <section class="intro">
             <p>
-              This platform displays art grant proposals. Proposals are submitted through a form and added to a spreadsheet,
-              which populates this site. Browse proposals or
+              This platform displays art grant proposals.
+              <span id="submit" hidden>Browse proposals or <a id="submit-link" class="inline-link">submit your own</a>.</span>
+              Artists and the art team
               <a
-                href="https://forms.gle/9YQCsPKXtxTUjZ9a6"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="https://elsewhere-art.jonasjohansson.se/login"
                 class="inline-link"
-                >submit your own</a
+                >log in here</a
               >. Read more about the event at
               <a
                 href="https://nobodies.team/"
@@ -124,8 +123,6 @@
         }
       })();
     </script>
-    <script async src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
-    <script async src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
     <script
       type="module"
       src="js/main.js"></script>

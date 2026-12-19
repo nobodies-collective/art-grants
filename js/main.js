@@ -1,11 +1,8 @@
-import { CSV_URL } from './constants.js';
+import { fetchList } from './data.js';
 import { initUI } from './ui.js';
 
-// Start fetching data immediately (don't wait for DOM)
-const prefetch = fetch(CSV_URL).then(r => r.ok ? r.text() : Promise.reject(r.status));
+// Start loading at once, without waiting for the page.
+const list = fetchList();
+list.catch(() => {}); // shown on the page by ui.js
 
-// Expose the prefetched promise so ui.js can use it
-export { prefetch };
-
-document.addEventListener('DOMContentLoaded', initUI);
-
+document.addEventListener('DOMContentLoaded', () => initUI(list));

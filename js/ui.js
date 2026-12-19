@@ -1,7 +1,6 @@
 import { yearFilters, state } from './state.js';
-import { fetchSpreadsheetData, mapRowToProposal } from './data.js';
+import { toProposal, plainColour } from './data.js';
 import { escapeHtml, formatText, getDisplayName } from './utils.js';
-import { createChatSection } from './chat.js';
 
 const BASE_TITLE = document.title;
 
@@ -37,7 +36,7 @@ function baseUrl() {
   return BASE_PATH || '/';
 }
 
-export function initUI() {
+export function initUI(list) {
   proposalsContainer = document.getElementById('proposals-list');
   loadingEl = document.getElementById('loading');
   errorEl = document.getElementById('error');
@@ -47,7 +46,7 @@ export function initUI() {
   yearFiltersContainer = document.getElementById('year-filters-container');
 
   attachEventListeners();
-  loadData();
+  loadData(list);
 }
 
 function attachEventListeners() {
@@ -154,30 +153,28 @@ function buildYearFilters() {
   });
 }
 
-async function loadData() {
+async function loadData(list) {
   try {
     showLoading(true);
-    const { prefetch } = await import('./main.js');
-    const { headers, rows } = await fetchSpreadsheetData(prefetch);
-    if (!rows.length) {
-      showError('No proposals available.');
+    const { open, artworks } = await list;
+    // While a year takes proposals, the text at the top leads to it.
+    if (open) {
+      document.getElementById('submit-link').href = open.url;
+      document.getElementById('submit').hidden = false;
+    }
+    state.proposalData = artworks.map(toProposal);
+    if (!state.proposalData.length) {
+      showError('No proposals yet.');
       showLoading(false);
+      revealPage();
       return;
     }
-
-    state.proposalData = rows.map((row, index) => mapRowToProposal(row, headers, index)).filter(p => p.visible);
     buildYearFilters();
     updateProposalCount(state.proposalData.length, state.proposalData.length);
     applyFiltersAndRender();
     showLoading(false);
 
-    // Dismiss preloader and reveal page
-    const preloader = document.getElementById('preloader');
-    if (preloader) {
-      preloader.classList.add('fade-out');
-      setTimeout(() => preloader.remove(), 300);
-    }
-    document.body.classList.remove('is-loading');
+    revealPage();
 
     // Stagger entrance of elements
     const staggerEls = [
@@ -213,7 +210,17 @@ async function loadData() {
     showError(error.message);
     updateProposalCount(0);
     showLoading(false);
+    revealPage();
   }
+}
+
+function revealPage() {
+  const preloader = document.getElementById('preloader');
+  if (preloader) {
+    preloader.classList.add('fade-out');
+    setTimeout(() => preloader.remove(), 300);
+  }
+  document.body.classList.remove('is-loading');
 }
 
 function applyFiltersAndRender() {
@@ -254,8 +261,7 @@ function applyFiltersAndRender() {
         proposal.description || '',
         proposal.summary || '',
         proposal.tags || '',
-        proposal.materials || '',
-        proposal.team || '',
+        ...proposal.answers.map((answer) => answer.text),
       ]
         .join(' ')
         .toLowerCase();
@@ -268,19 +274,6 @@ function applyFiltersAndRender() {
   state.filteredList = sortProposals(filtered);
   updateProposalCount(state.filteredList.length, state.proposalData.length);
   renderProposals();
-}
-
-function parseTimestamp(ts) {
-  if (!ts) return 0;
-  const str = ts.toString().trim();
-  // DD/MM/YYYY HH:MM:SS format
-  const dmyMatch = str.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})\s*(\d{1,2}):(\d{2}):(\d{2})/);
-  if (dmyMatch) return new Date(dmyMatch[3], dmyMatch[2] - 1, dmyMatch[1], dmyMatch[4], dmyMatch[5], dmyMatch[6]).getTime();
-  // DD/MM/YYYY without time
-  const dmyOnly = str.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
-  if (dmyOnly) return new Date(dmyOnly[3], dmyOnly[2] - 1, dmyOnly[1]).getTime();
-  const d = new Date(str);
-  return isNaN(d.getTime()) ? 0 : d.getTime();
 }
 
 function sortProposals(list) {
@@ -316,13 +309,13 @@ function sortProposals(list) {
     });
   }
   if (state.sortMode === 'newest') {
-    return copy.sort((a, b) => parseTimestamp(b.timestamp) - parseTimestamp(a.timestamp));
+    return copy.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   }
   if (state.sortMode === 'oldest') {
-    return copy.sort((a, b) => parseTimestamp(a.timestamp) - parseTimestamp(b.timestamp));
+    return copy.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
   }
   // Default: sort by timestamp descending (newest first)
-  return copy.sort((a, b) => parseTimestamp(b.timestamp) - parseTimestamp(a.timestamp));
+  return copy.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
 function renderProposals() {
@@ -412,39 +405,35 @@ function renderProposals() {
   }
 }
 
+// The answers in the order this page has always had; a question it does not know comes last.
+const ORDER = [
+  'Experience & Interaction', 'Scale & Footprint', 'Materials', 'Engineering & Structure', 'Build, Transport & Strike',
+  'Placement Preferences', 'Technology', 'Power', 'Sound',
+];
+const place = (name) => (ORDER.indexOf(name) + ORDER.length + 1) % (ORDER.length + 1);
+
 function buildDetailSections(proposal) {
+  const answers = [...proposal.answers].sort((a, b) => place(a.name) - place(b.name));
   const sections = [
-    { label: 'Summary', value: proposal.summary },
-    { label: 'Team', value: proposal.team },
-    { label: 'Tags', value: proposal.tags },
-    { label: 'Experience & Interaction', value: proposal.experienceInteraction, dividerAfter: true },
-    { label: 'Scale & Footprint', value: proposal.scaleFootprint },
-    { label: 'Materials', value: proposal.materials },
-    { label: 'Engineering & Structure', value: proposal.engineering },
-    { label: 'Build, Transport & Strike', value: proposal.buildTransportStrike },
-    { label: 'Placement Preferences', value: proposal.placementPreferences },
-    { label: 'Technology', value: proposal.technology },
-    { label: 'Power', value: proposal.power },
-    { label: 'Power (Watt)', value: proposal.powerWatt ? `${proposal.powerWatt} W` : '' },
-    { label: 'Sound', value: proposal.sound },
-    { label: 'Safety & Risk Management', value: proposal.safety },
-    { label: 'Total Project Budget', value: proposal.totalProjectBudget ? `\u20ac${proposal.totalProjectBudget}` : '', dividerBefore: true },
-    { label: 'Grant Request', value: proposal.grantRequest ? `\u20ac${proposal.grantRequest}` : '' },
-    { label: 'Budget Breakdown', value: proposal.budgetBreakdown },
-    { label: 'Other Funding', value: proposal.otherFunding },
-    { label: 'Comments', value: proposal.comments },
-  ];
+    { label: 'Summary', value: formatText(proposal.summary) },
+    { label: 'Tags', value: formatText(proposal.tags) },
+    ...answers.map(({ name, text }) => ({ label: name, value: formatText(text), dividerAfter: name === ORDER[0] })),
+    {
+      label: 'Files',
+      value: proposal.files
+        .map((file) => `<a class="inline-link" href="${escapeHtml(file.url)}" target="_blank" rel="noopener">${escapeHtml(file.name)}</a>`)
+        .join('<br>'),
+    },
+  ].filter((section) => section.value);
 
   return sections
-    .filter((section) => section.value)
     .map(
-      (section) => `
-        ${section.dividerBefore ? '<hr>' : ''}
+      (section, i) => `
         <div class="detail-section">
-          <h3>${section.label}</h3>
-          <p>${formatText(section.value)}</p>
+          <h3>${escapeHtml(section.label)}</h3>
+          <p>${section.value}</p>
         </div>
-        ${section.dividerAfter ? '<hr>' : ''}
+        ${section.dividerAfter && i < sections.length - 1 ? '<hr>' : ''}
       `
     )
     .join('');
@@ -485,20 +474,14 @@ function createProposalCard(
     `
     : '';
 
-  const imageHTML = proposal.coverImage
-    ? `<a href="${proposal.coverImage}" target="_blank" rel="noopener"><img class="cover-image" src="${proposal.coverImage}" alt="${escapeHtml(proposal.title)}" loading="lazy" decoding="async"></a>`
-    : '';
-
-  const galleryHTML = proposal.images && proposal.images.length > 1
-    ? `<div class="detail-gallery">${proposal.images.map((url, i) =>
-        `<a href="${url}" target="_blank" rel="noopener"><img class="gallery-image" src="${url}" alt="${escapeHtml(proposal.title)} ${i + 1}" loading="lazy" decoding="async"></a>`
-      ).join('')}</div>`
-    : '';
+  const plain = `<div class="cover-image plain" style="background:${plainColour(proposal.title)}"></div>`;
+  const picture = (url, className, alt) =>
+    `<a href="${escapeHtml(url)}" target="_blank" rel="noopener"><img class="${className}" src="${escapeHtml(url)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async"></a>`;
 
   if (showAllDetails) {
-    const detailImageHTML = proposal.images && proposal.images.length > 1
-      ? galleryHTML
-      : (imageHTML ? `<div class="detail-image">${imageHTML}</div>` : '');
+    const detailImageHTML = proposal.images.length > 1
+      ? `<div class="detail-gallery">${proposal.images.map((url, i) => picture(url, 'gallery-image', `${proposal.title} ${i + 1}`)).join('')}</div>`
+      : `<div class="detail-image">${proposal.images.length ? picture(proposal.images[0], 'cover-image', proposal.title) : plain}</div>`;
 
     card.innerHTML = `
         <div class="detail-layout">
@@ -523,7 +506,7 @@ function createProposalCard(
                 <div class="summary">${formatText(proposal.description || 'No description provided.')}</div>
             </div>
                     </div>
-        ${imageHTML ? `<div class="card-thumb">${imageHTML}</div>` : ''}
+        <div class="card-thumb">${proposal.thumb ? `<img class="cover-image" src="${escapeHtml(proposal.thumb)}" alt="" loading="lazy" decoding="async">` : plain}</div>
     `;
   }
 
@@ -603,62 +586,10 @@ function openProposalPage(proposal, { skipPushState = false } = {}) {
   });
   card.classList.add('project-card');
 
-  // Tab navigation
-  const hasChat = proposal.messagingOn;
-  if (hasChat) {
-    const tabNav = document.createElement('nav');
-    tabNav.className = 'project-tabs';
-
-    const projectTab = document.createElement('button');
-    projectTab.className = 'project-tab is-active';
-    projectTab.textContent = 'Project';
-
-    const chatTab = document.createElement('button');
-    chatTab.className = 'project-tab';
-    chatTab.textContent = 'Discussion';
-
-    tabNav.append(projectTab, chatTab);
-
-    const projectPanel = document.createElement('div');
-    projectPanel.className = 'project-body tab-panel';
-    projectPanel.appendChild(card);
-
-    const chatPanel = document.createElement('div');
-    chatPanel.className = 'project-body tab-panel';
-    chatPanel.style.display = 'none';
-    chatPanel.appendChild(createChatSection(proposal));
-
-    function showProjectTab() {
-      projectTab.classList.add('is-active');
-      chatTab.classList.remove('is-active');
-      projectPanel.style.display = '';
-      chatPanel.style.display = 'none';
-      history.replaceState(null, '', window.location.pathname);
-    }
-
-    function showChatTab() {
-      chatTab.classList.add('is-active');
-      projectTab.classList.remove('is-active');
-      chatPanel.style.display = '';
-      projectPanel.style.display = 'none';
-      history.replaceState(null, '', window.location.pathname + '#discussion');
-    }
-
-    projectTab.addEventListener('click', showProjectTab);
-    chatTab.addEventListener('click', showChatTab);
-
-    // Restore tab from hash
-    if (window.location.hash === '#discussion') {
-      showChatTab();
-    }
-
-    page.append(header, tabNav, projectPanel, chatPanel);
-  } else {
-    const body = document.createElement('div');
-    body.className = 'project-body';
-    body.appendChild(card);
-    page.append(header, body);
-  }
+  const body = document.createElement('div');
+  body.className = 'project-body';
+  body.appendChild(card);
+  page.append(header, body);
   document.querySelector('.page-wrap').appendChild(page);
 
   // Update URL and title only when navigating forward (not on popstate)

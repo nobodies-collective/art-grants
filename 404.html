@@ -8,6 +8,8 @@
       // When someone visits /2026/my-slug directly, GH Pages serves this 404 page.
       // We store the path and redirect to index.html, which picks it up.
       var path = window.location.pathname;
+      // Links in the first mails lacked the year.
+      if (/^\/(?!\d{4}\/?$)[a-z0-9_-]+\/?$/.test(path)) path = '/2026' + path;
       var search = window.location.search;
       var hash = window.location.hash;
       sessionStorage.setItem('spa-redirect', path + search + hash);
