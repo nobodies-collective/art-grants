@@ -1,460 +1,425 @@
-/* The name of a page and of each of its sections. */
-:is(.project-title, .band > h2, .night > h2, .band > .slot:first-child > label, :is(.admin, .review, .narrow) > h1) { font-size: var(--head); font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+/* The parts of the pages, in the order people meet them: the menu, the list, an artwork, the form, the
+   account and the team's pages. Colours, measures and controls come from base.css. */
 
-/* Title, kind and intro as on its card in the list, then the concept beside the first picture, the
-   other pictures as a wall, and what more is said about it. */
-body[data-view=dream] :is(h2, h3, h4, h5, h6, dt, p a, .file-list a, .detail-answer a, .chat-message-body a) { color: var(--text); }
-.project-intro { margin-top: var(--step); max-width: 70ch; }
-.project-page, .project { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--block); }
-.project-meta { color: var(--muted); }
-.private-notice { margin-top: var(--space); }
-.project-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space) var(--gap); align-items: start; }
-.project-by { margin-top: 4px; }
-.project-side { display: flex; align-items: center; gap: var(--space); min-height: var(--control); }
-.eye { color: var(--muted); }
-.eye svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-/* The two sides of a page stand at its top right, as plates like those of the menu. */
-.project-tabs { display: flex; border-radius: var(--radius); overflow: hidden; }
-.project-tabs button { min-height: var(--control); padding-inline: var(--space); border-radius: 0; background: var(--bg); font-weight: var(--strong); }
-.project-tabs [aria-pressed=true] { background: var(--text); color: var(--bg); }
-.project-tabs span { font-weight: 400; margin-left: 4px; }
-.details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--block) var(--gap); }
-.details dl { display: grid; align-content: start; gap: var(--block); }
-.details dt { margin-bottom: 4px; }
-.details dd { max-width: 70ch; }
-.beside { display: grid; align-content: start; gap: var(--block); min-width: 0; }
-.cover-picture img { width: 100%; max-height: 80svh; object-fit: cover; }
-.facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--block); }
-.facts > div:has(dd > :nth-child(2), li) { grid-column: 1 / -1; }
-/* Dark is private: what only the artists and the art team read. From edge to edge. */
-.band, .night { color: var(--text); border-image: conic-gradient(var(--ground) 0 0) fill 0 / 0 / 0 100vmax; padding-block: 40px; }
-.deep { --ground: #e5dacb; }
-.night {
-  color-scheme: dark;
-  --bg: #3a2f23; --ground: #231a11; --mat: #231a11; --line: #463a2d; --edge: #75675a; --text: #faf5ee; --muted: #bcae9d; --accent: #e6a273; --danger: #ff9c85;
-}
-body[data-view=dream] #app:has(.project:not([hidden]) > .night) { padding-bottom: 0; }
-.inside { margin-top: var(--space); padding-bottom: calc(40px + var(--foot, 0px)); }
-.inside dl { margin-top: var(--space); }
-.inside dl > div, .chat-message, .chat-form {
-  display: grid; grid-template-columns: var(--split); gap: 4px var(--gap);
-  border-top: 1px solid var(--line); padding-block: 12px;
-}
-.inside dd, .chat-message-body { max-width: 76ch; }
-.sums { border-collapse: collapse; width: 100%; }
-.sums td { vertical-align: top; }
-.sums .num { padding-left: var(--step); }
-.sums .total { font-weight: var(--strong); }
-
-/* The wall: rows from edge to edge, each as high as its pictures need. Only where a row would be higher
-   than the window is something cut away, the same at the top and at the bottom. */
-.pictures { display: grid; gap: var(--step); container-type: inline-size; }
-.picture-row { display: flex; gap: var(--step); height: min((100cqw - var(--gaps) * var(--step)) / var(--sum), 80svh); }
-.picture-row > * { flex: calc(10 * var(--ratio)) 1 0; min-width: 0; height: 100%; }
-.picture-row img { width: 100%; height: 100%; object-fit: cover; }
-.pic { display: block; }
-@media (min-width: 761px) { .picture-row.tall { width: calc(50% - var(--gap) / 2); height: min((50cqw - var(--gap) / 2) / var(--sum), 120svh); } }
-
-/* Private discussion */
-.chat-message-author { display: block; font-weight: var(--strong); }
-.chat-message time, .chat-empty, .chat-message.log { color: var(--muted); }
-.chat-bottom { display: flex; align-items: center; justify-content: space-between; gap: var(--step); }
-.chat-form { margin-top: var(--space); }
-.chat-form label { font-weight: var(--strong); }
-.chat-form textarea { min-height: 120px; resize: none; }
-
-@media (max-width: 760px) {
-  .project-page, .project { gap: var(--space); }
-  .project-header, .facts { grid-template-columns: minmax(0, 1fr); }
-  .project-tabs { flex: 1; }
-  .project-tabs button { flex: 1; }
-  .details, .inside dl > div, .chat-message, .chat-form { grid-template-columns: minmax(0, 1fr); }
-  .pictures { gap: 4px; }
-  .chat-bottom { display: grid; }
-  .chat-bottom button { width: 100%; }
-  .chat-message-author { display: inline; margin-right: var(--step); }
-}
-
-/* The form: the same page with its answers missing. Every field is a plate with the question in it, and
-   stays one while it is written in; what is optional is paler. A field grows with its text. */
-body[data-view=edit] { --pad: 12px; }
-body[data-view=edit] #app { padding-bottom: 0; }
-.fill { gap: 0; }
-.band { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--block); }
-.fill > .band:first-child { padding-top: var(--step); }
-.fill-top { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--block) var(--gap); align-items: start; }
-.fill-card h3 { margin-bottom: 6px; }
-.fill-card .proposals { grid-template-columns: minmax(0, 1fr); }
-.fill-card .proposals[data-view] .proposal-card:not(.own) :is(.kind, .card-text) { display: -webkit-box; }
-.slots { display: grid; align-content: start; gap: var(--block); }
-.slot { display: grid; align-content: start; min-width: 0; }
-.slot > label { font-weight: var(--strong); }
-.control { display: grid; gap: var(--step); margin-top: 6px; min-width: 0; align-content: start; }
-/* Beside each other, the fields start on one line however long what stands over them is. */
-.fill-head, .cells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
-:is(.fill-head, .cells) .slot { grid-row: span 4; grid-template-rows: subgrid; padding-bottom: var(--block); }
-.fill-head .wide, .fill-head > .hint { grid-column: 1 / -1; }
-.cells .two { grid-column: span 2; }
-.fill :where(input:not([type=checkbox], [type=radio], [type=file]), select, textarea, .editor-body, .add-picture, .add-file) {
-  width: calc(100% + 2 * var(--pad)); max-width: none; margin-inline: calc(-1 * var(--pad)); padding: 10px var(--pad); min-height: var(--control); height: auto;
-  border: 0; border-radius: var(--radius); background-color: var(--bg); line-height: inherit;
-}
-.fill textarea { display: block; resize: none; }
-.fill :is(.editor-body, textarea[data-field]:not([data-short]), #description) { min-height: 64px; }
-.fill textarea[data-short] { min-height: var(--control); }
-.fill .optional :is(input, select, textarea, .editor-body), .fill .add-file { background-color: color-mix(in oklab, var(--bg) 50%, var(--ground)); }
-.fill select { padding-right: 30px; }
-.fill .strong { font-weight: var(--strong); }
-.choices { display: flex; flex-wrap: wrap; gap: 4px; margin-left: calc(-1 * var(--pad)); }
-.choice { position: relative; cursor: pointer; }
-.choice input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.choice span { display: flex; align-items: center; min-height: var(--control); padding-inline: var(--pad); border-radius: var(--radius); background: var(--bg); font-weight: 400; }
-.choice :checked + span { background: var(--text); color: var(--bg); }
-.choice :focus-visible + span { text-decoration: underline 3px; text-underline-offset: 4px; }
-/* The pictures, each with its own small plates, and the empty frame that takes the next ones. */
-.fill figure { position: relative; }
-.coming img { opacity: 0.4; }
-.fill .cover { position: absolute; top: 4px; left: 4px; min-height: 28px; }
-.fill .pictures { margin-inline: calc(-1 * var(--pad)); }
-.fill .pictures:empty { display: none; }
-.pic-tools { position: absolute; top: 4px; right: 4px; display: flex; gap: 4px; }
-.pic-tools button { min-height: 28px; width: 28px; padding: 0; justify-content: center; }
-.fill figure input[data-alt].plate { position: absolute; left: 4px; bottom: 4px; width: calc(100% - 8px); margin: 0; min-height: 28px; padding-block: 4px; background-color: rgb(250 245 238 / 80%); }
-.fill .add-picture { position: relative; display: grid; place-content: center; min-height: 180px; cursor: pointer; }
-.fill .done .add-picture { min-height: 64px; }
-:is(.add-picture, .add-file) input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.fill .add-file { position: relative; display: block; color: var(--muted); font-weight: 400; cursor: pointer; }
-/* Its name on the left, its questions in two columns beside it. */
-.group { display: grid; grid-template-columns: var(--split); gap: var(--space) var(--gap); border-top: 1px solid var(--line); padding-top: var(--space); }
-.group .cells { margin-bottom: calc(-1 * var(--block)); }
-.fill > .actions { padding-block: var(--block); }
-/* A number with its name and unit in the same plate. */
-.sides { display: flex; flex-wrap: wrap; gap: 4px; margin-inline: calc(-1 * var(--pad)); }
-.unit { display: flex; align-items: center; gap: var(--step); flex: 1 1 100px; min-width: 0; min-height: var(--control); padding-inline: var(--pad); background: var(--bg); border-radius: var(--radius); }
-.unit span { color: var(--muted); }
-/* Ticked away: the box is all that is left. */
-.none :is(.unit, .editor, [data-words]) { display: none; }
-.fill .unit input { flex: 1; width: 0; margin: 0; padding: 0; min-height: 0; background: none; text-align: right; }
-.fill input[type=number] { appearance: textfield; }
-.fill input::-webkit-inner-spin-button { display: none; }
-.file-row { display: flex; gap: var(--step); margin-inline: calc(-1 * var(--pad)); }
-.fill .file-row input:not([type=file]) { flex: 1; width: auto; margin: 0; }
-.people { list-style: none; }
-:is(.people, .file-list) button { min-width: 28px; min-height: 28px; }
-.budget { width: calc(100% + 2 * var(--pad)); margin-inline: calc(-1 * var(--pad)); border-collapse: separate; border-spacing: 0 4px; }
-.budget th { color: var(--muted); font-weight: 400; text-align: left; padding-inline: var(--pad); }
-.budget th.num { text-align: right; }
-.budget td { padding-right: 4px; }
-.fill .budget :is(input, select) { width: 100%; margin: 0; }
-.budget td label > span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-.budget td:is(:nth-child(2), :nth-child(3)) { width: 96px; }
-.budget td:nth-child(4) { width: 140px; }
-.budget td:last-child { width: 28px; padding: 0; }
-.b-remove { width: 28px; min-height: var(--control); }
-.budget-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space); margin-inline: calc(-1 * var(--pad)); padding-right: 32px; }
-/* Saving and sending stay at the bottom of the window. */
-.fillbar {
-  position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--step);
-  margin-inline: calc(50% - 50vw); padding: var(--step) var(--space) var(--space); background: var(--ground);
-}
-.fillbar .room { flex: 1; }
-.fillbar .form-error { flex: 1 0 100%; white-space: normal; display: block; padding-block: 10px; background-color: var(--bg); }
-.fillbar .form-error[hidden] { display: none; }
-.form-error a { text-decoration: underline; }
-.fillbar button:is(.primary, .secondary) { height: auto; min-height: var(--control); }
-.fillbar .secondary { border: 0; background: var(--text); color: var(--bg); }
-
-@media (max-width: 760px) {
-  .band, .night { padding-block: 28px; }
-  /* As large as the tile will be in the list. */
-  .fill-card .proposals { max-width: 195px; }
-  .fill-top, .fill-head, .cells, .group { grid-template-columns: minmax(0, 1fr); }
-  .cells .two { grid-column: auto; }
-  /* An iPhone zooms the page in when a field with smaller letters than this is tapped. */
-  @supports (-webkit-touch-callout: none) { .fill :is(input, select, textarea) { font-size: 16px; } }
-  .budget, .budget tbody { display: block; }
-  .budget thead { display: none; }
-  .budget tr { display: grid; grid-template-columns: 1fr 1fr 1.4fr 28px; gap: 4px; margin-bottom: 12px; }
-  .budget td:first-child { grid-column: 1 / -1; }
-  .fill .budget td { width: auto; padding: 0; }
-  .fillbar { padding: var(--step); }
-    .fillbar .room { display: none; }
-  .fillbar button:is(.primary, .secondary) { flex: 1 1 auto; }
-}
-
-/* The event photograph stays behind login. */
-body[data-view=missing] {
-  background: var(--bg) url("ground.jpg") center top / cover no-repeat fixed;
-}
-
-/* The menu: small plates on the page, the same on every page. On the list and on an artwork it stays
-   when the page scrolls and the cards pass under it, softened so the letters on top stay clear. */
-.bar {
-  --type: 14px;
-  display: flex; flex-wrap: wrap; gap: var(--step); padding: var(--space); margin-inline: calc(50% - 50vw);
-  font-size: var(--type); line-height: 1.4; pointer-events: none;
-}
-.bar { position: relative; z-index: 2; }
+/* ---------- the menu ----------
+   Small plates on the page, the same on every page. On the list and on an artwork it stays when the page
+   scrolls and the cards pass under it, softened so the letters on top stay clear. What folds, and when, is
+   measured in menu.ts: data-fold 0 is one row with the links in it, 1 has the links behind the name, 2 has
+   a second row as well. */
+.bar { --field-line: transparent; position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: var(--step); padding: var(--space); margin-inline: calc(50% - 50vw); pointer-events: none; }
+.bar > *, .controls > *, .steps > * { pointer-events: auto; }
 body:is([data-view=home], [data-view=dream]) .bar { position: sticky; top: 0; }
-/* Logging in: a panel that hangs from the menu, at its right end. */
-.login-panel { position: absolute; top: calc(100% - var(--step)); right: var(--space); width: min(400px, 100% - 2 * var(--space)); padding: var(--space); border-radius: var(--radius); background: var(--bg); line-height: 1.4; }
+.plate { display: flex; align-items: center; gap: var(--space); min-height: var(--control); padding-inline: var(--inset); color: var(--text); border-radius: var(--radius); white-space: nowrap; }
+.plate, .bar :is(input, select), .views { background-color: var(--plate); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.plate.arrow { padding-right: calc(var(--inset) + 2 * var(--arrow) + var(--step)); }
+.bar .name { font-weight: var(--strong); }
+.bar ::placeholder { color: color-mix(in oklab, var(--text) 85%, var(--bg)); }
+.bar ::-webkit-search-cancel-button { display: none; }
+.here { font-weight: var(--strong); }
+#menu .name:not(:only-child) { font-weight: 400; }
+.controls, .steps { display: contents; }
+.controls input { flex: 1 1 120px; text-overflow: ellipsis; }
+.controls select { width: 148px; text-overflow: ellipsis; }
+.views { display: flex; border-radius: var(--radius); overflow: hidden; }
+.views button { display: grid; place-items: center; width: var(--control); height: var(--control); border-radius: 0; }
+.views svg { width: 16px; height: 16px; fill: currentColor; }
+.page-links { gap: 0; padding: 0; overflow: hidden; }
+.page-links :is(a, button) { display: flex; align-items: center; min-height: var(--control); padding-inline: var(--inset); border-radius: 0; }
+.page-links [aria-current] { font-weight: var(--strong); }
+/* With nothing to search for, the links still stand at the right. */
+.bar:not(:has(.controls)) .page-links { margin-left: auto; }
+.turn { display: none; flex: 1 0 100%; height: 0; margin-top: calc(-1 * var(--step)); }
+[data-fold="0"] #menu, [data-fold="0"] .page-links > a[target], .bar:not([data-fold="0"]) .site { display: none; }
+[data-fold="2"] .turn { display: block; }
+.bar:not([data-fold="0"]) .page-links { display: none; position: absolute; top: calc(100% - var(--step)); left: var(--space); min-width: 200px; padding-block: var(--tight); background: var(--bg); }
+.bar:not([data-fold="0"]) #menu[aria-expanded=true] + .page-links { display: grid; }
+/* Logging in hangs from the menu as well, at its right end. */
+.login-panel { position: absolute; top: calc(100% - var(--step)); right: var(--space); width: min(400px, 100% - 2 * var(--space)); padding: var(--space); border-radius: var(--radius); background: var(--bg); }
 .login-line { display: flex; align-items: center; gap: var(--step); }
 .login-line > :first-child { flex: 1; min-width: 0; }
-.bar .login-panel input { width: 100%; background-color: var(--ground); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.bar .login-panel input { --field-line: var(--rule); background-color: var(--ground); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .login-panel .link { justify-self: start; }
-.bar > *, .controls > *, .steps > * { pointer-events: auto; }
-.plate { display: flex; align-items: center; gap: var(--space); min-height: var(--control); padding-inline: 12px; color: var(--text); border-radius: var(--radius); white-space: nowrap; }
-.plate, .bar :is(input, select, .views) { border: 0; background-color: rgb(250 245 238 / 80%); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-.bar ::placeholder { color: color-mix(in oklab, var(--text) 85%, var(--bg)); }
-.bar .name { font: inherit; font-weight: var(--strong); letter-spacing: inherit; }
-.bar .primary { font-size: inherit; white-space: nowrap; }
-.steps { display: flex; gap: var(--step); }
-.bar .on-phone { display: none; }
+/* On a phone it floats at the bottom, where the thumb is, and what it opens stands on top of it. Lines of
+   text pass under it there, so it lets less through. */
+@media (width < 761px) {
+  .bar { --plate: color-mix(in srgb, var(--cream) 92%, transparent); padding: var(--step); }
+  body:is([data-view=home], [data-view=dream]) .bar { position: fixed; inset: auto 0 0; margin: 0; }
+  body:is([data-view=home], [data-view=dream]) :is(.login-panel, .bar:not([data-fold="0"]) .page-links) { top: auto; bottom: 100%; }
+  .bar:not([data-fold="0"]) .page-links, .login-panel { left: var(--step); right: var(--step); width: auto; }
+  .bar .plate:not(.page-links, #menu) { flex: 1 1 0; justify-content: center; }
+  .controls input { flex-basis: 70px; }
+  .controls select { width: 0; flex: 1 1 80px; }
+  .controls #event { flex: 1.4 1 90px; }
+  .apply { padding-inline: var(--inset); }
+}
+/* No room for both beside the name; the list has the button too. */
+@media (width < 350px) { .bar:has(#find) .apply { display: none; } }
 
-/* The list: a collage from edge to edge. One size of type. */
-body[data-view=home] #app { width: auto; padding-bottom: 0; }
-main:not(.layout) { padding-top: var(--space); }
-.controls { flex: 1 1 560px; }
-#find { flex-basis: 160px; }
-.controls { display: flex; flex-wrap: wrap; gap: var(--step); }
-.controls input { flex: 1; min-width: 120px; text-overflow: ellipsis; }
-.controls select { width: 148px; }
-.views { display: flex; border-radius: var(--radius); overflow: hidden; }
-.views button { display: grid; place-items: center; flex: 1 1 auto; height: var(--control); border-radius: 0; }
-.views button { width: var(--control); }
-.views svg { width: 16px; height: 16px; fill: currentColor; }
-.views [aria-pressed=true] { color: var(--bg); background-color: var(--text); }
-/* A window too narrow for one row keeps the names on the first and the controls on the second. */
-@media (max-width: 1180px) { .controls:not(#find) { order: 1; flex-basis: 100%; } }
-@media (max-width: 1420px) { .bar:has(#logout) .controls:not(#find) { order: 1; flex-basis: 100%; } }
-@media (max-width: 1180px) { .bar:has(#logout) #find { order: 1; flex-basis: 100%; } }
-.bar > .apply, .bar > .page-links { margin-left: auto; }
-.bar > .apply + .page-links { margin-left: 0; }
-@media (min-width: 761px) { .page-links:not(:has(> :not(.on-phone))) { display: none; } }
-.empty { grid-column: 1 / -1; padding: 0 28px var(--space); }
-
-/* Each tile stands on a colour from its own picture (shared/tone.ts). Its corners are cut at 45
+/* ---------- the list ----------
+   A collage from edge to edge: two tiles beside each other on a phone, and one more for every 190 px the
+   window grows. Each stands on a colour from its own picture (shared/tone.ts). Its corners are cut at 45
    degrees, so a small diamond of the page shows where four tiles meet. */
-/* Two beside each other on a phone, and one more for every 190 px the window grows. */
-.proposals { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(50%, 190px), 1fr)); }
+body[data-view=home] #app { width: auto; padding-bottom: 0; }
+.proposals { --tile: 190px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(50%, var(--tile)), 1fr)); }
 .proposal-card {
   --muted: color-mix(in oklab, var(--text) 78%, var(--bg));
   --cut: 8px;
-  display: flex; min-width: 0; background: var(--bg); color: var(--text); font-size: var(--body); overflow: hidden;
-  position: relative;
+  position: relative; display: flex; min-width: 0; background: var(--bg); color: var(--text); overflow: hidden;
 }
 /* Drawn over the tile, not clipped out of it: a clipped edge leaves a hairline between the rows. */
 .proposal-card::after {
-  --edge-at: calc(var(--cut) * 0.7071); --corner: var(--mat) var(--edge-at), transparent calc(var(--edge-at) + 0.6px);
+  --at: calc(var(--cut) * 0.7071); --corner: var(--ground) var(--at), transparent calc(var(--at) + 0.6px);
   content: ""; position: absolute; inset: 0; pointer-events: none; background-repeat: no-repeat; background-size: var(--cut) var(--cut);
   background-image: linear-gradient(135deg, var(--corner)), linear-gradient(225deg, var(--corner)), linear-gradient(315deg, var(--corner)), linear-gradient(45deg, var(--corner));
   background-position: 0 0, 100% 0, 100% 100%, 0 100%;
 }
-/* The first tile says what this is. It has the colour of the page, so it reads as the page and not as an artwork. */
-.intro.proposal-card { background: none; color: var(--text); }
-.intro.proposal-card::after { content: none; }
-.proposals[data-view] .intro.proposal-card { min-height: 0; }
-.proposals .intro .card-content > * { display: block; overflow: visible; }
-.intro a { color: inherit; text-decoration: underline 1px; text-underline-offset: 3px; }
-.proposals[data-view] .intro.proposal-card:not(:has(.card-thumb))::before { content: none; }
-.proposals[data-view=grid] .intro { grid-column: span 2; }
-.proposals[data-view=list] .intro .card-content:only-child { display: block; margin-left: 0; }
-.intro p { max-width: 70ch; }
-/* Its text starts where the text in the menu does. */
-.proposals[data-view] .intro .card-content { padding: 12px calc(var(--space) + 12px); }
-.card-thumb { flex: none; width: 34%; position: relative; }
-.card-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-/* Beside each other the pictures are a little quieter than on their own pages. To compare, until Jonas has
-   chosen: /?pictures=1 is as they are, /?pictures=3 has less colour and a tint of the tile. */
-body[data-view=home]:not([data-pictures="1"]) .card-thumb img { filter: saturate(0.75); }
-body[data-view=home][data-pictures="3"] .card-thumb img { filter: saturate(0.55) contrast(0.96); }
-body[data-view=home][data-pictures="3"] .card-thumb::after { content: ""; position: absolute; inset: 0; background: var(--bg); mix-blend-mode: soft-light; opacity: 0.55; }
-.card-content { flex: 1; min-width: 0; padding: 12px var(--space) var(--space); }
-.card-content h2 { color: inherit; line-height: inherit; }
+.card-thumb { flex: none; position: relative; }
+/* Beside each other the pictures have no colour of their own: each takes the one of its tile, and that evens
+   them out. Only the stylesheet does it; the files are as they were sent in, and so are their own pages. */
+.card-thumb { isolation: isolate; background: var(--bg); }
+.card-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) opacity(0.85); mix-blend-mode: luminosity; }
+/* To compare, until Jonas has chosen: /?pictures=1 is as they are, /?pictures=2 is paler, with less of the tile. */
+[data-pictures="1"] .card-thumb img { filter: none; mix-blend-mode: normal; }
+[data-pictures="2"] .card-thumb img { filter: grayscale(1) opacity(0.65); mix-blend-mode: normal; }
+.card-content { flex: 1; min-width: 0; }
+.card-content > * { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .kind { color: var(--muted); }
 .kind span + span::before { content: " · "; }
 /* Your own come first and say so in a mark of the tile's own ink. */
 .own .kind { padding-top: 3px; }
 .own .kind span:first-child { padding: 1px 6px; margin-right: 6px; border-radius: var(--radius); background: var(--text); color: var(--bg); font-weight: var(--strong); white-space: nowrap; }
 .own .kind span:nth-child(2)::before { content: none; }
-.card-text { margin-top: var(--step); }
-.card-content .card-text { -webkit-line-clamp: 1; }
-.card-content > * { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.proposals[data-view=grid] .proposal-card { flex-direction: column; }
-.proposals[data-view=grid] .card-thumb { width: 100%; aspect-ratio: 1; }
-/* Without a picture the colour takes its place, so the titles in a row stay on one line. */
-.proposals[data-view=grid] .proposal-card:not(:has(.card-thumb))::before { content: ""; flex: none; aspect-ratio: 1; }
-/* The grid is for looking: only the name, and on your own what state they are in. The lines say the rest. */
-.proposals[data-view=grid] :is(.card-text, .proposal-card:not(.own) .kind, .own .kind span:nth-child(n + 3)) { display: none; }
-.proposals[data-view=grid] .card-content { padding: 10px 12px 12px; }
-.proposals[data-view=list] { grid-template-columns: minmax(0, 1fr); }
-.proposals[data-view=list] .proposal-card { min-height: 56px; }
-.proposals[data-view=list] .card-thumb { width: 84px; }
-.proposals[data-view=list] .card-content { display: grid; grid-template-columns: 2fr 3fr 250px; align-content: center; align-items: center; gap: var(--space); padding-block: var(--step); }
-.proposals[data-view=list] .card-content:only-child { margin-left: 84px; }
-.proposals[data-view=list] .card-text { margin: 0; -webkit-line-clamp: 1; grid-area: 1 / 2; }
-.proposals[data-view=list] .kind { grid-area: 1 / 3; text-align: right; }
-/* On a phone the whole menu floats at the bottom: the title opens the links, and the year, the
-   order and the layout are menus of their own. */
-@media (max-width: 760px) {
-  body[data-view=home] { --body: 12px; }
-  /* An iPhone zooms the page in when a field with smaller letters than this is tapped. */
-  @supports (-webkit-touch-callout: none) { .bar :is(input, select):focus { font-size: 16px; } }
-  .bar { --type: 12px; padding: var(--step); }
-  body:is([data-view=home], [data-view=dream]) #app { padding-bottom: calc(var(--foot) + var(--pad, 0px)); }
-  body[data-view=dream] { --pad: 32px; }
-  .bar .on-phone { display: flex; }
-  /* Lines of text pass under it here, so it lets less through. */
-  .plate, .bar :is(input, select, .views) { background-color: rgb(250 245 238 / 92%); }
-  body:is([data-view=home], [data-view=dream]) .bar { position: fixed; inset: auto 0 0; margin: 0; }
-  .login-panel { right: var(--step); left: var(--step); width: auto; top: 100%; }
-  body:is([data-view=home], [data-view=dream]) .login-panel { top: auto; bottom: 100%; }
-  .steps { order: 3; flex: 1 0 100%; }
-  .bar:not(:has(input)) .steps { flex: 1; }
-  .steps > * { flex: 1 1 0; justify-content: center; }
-  .controls { display: contents; }
-  .controls .views { order: 3; flex: 0 0 auto; }
-  .site { position: relative; padding-right: 30px; order: 2; }
-  .site .event { display: none; }
-  .site button { position: absolute; inset: 0; width: 100%; border-radius: inherit; }
-  .controls input { order: 2; flex: 1 1 calc(100% - 130px); min-width: 0; }
-  .controls select { order: 3; flex: 1 1 0; width: 0; padding-inline: 10px 24px; text-overflow: ellipsis; background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%; }
-  .controls #event { flex-grow: 1.3; }
-  .apply { order: 2; padding-inline: 12px; }
-  .bar:has(.apply) .controls input { flex-basis: calc(100% - 240px); }
-  .bar ::-webkit-search-cancel-button { display: none; }
-  .bar .page-links { display: none; order: 0; flex: 1 0 100%; margin: 0; }
-  .bar:has([aria-expanded=true]) .page-links { display: grid; gap: 0; padding-block: 4px; }
+/* The grid is for looking: only the name, and on your own what state they are in. The lines say the rest.
+   Without a picture the colour takes its place, so the names in a row stay on one line. */
+[data-view=grid] .proposal-card { flex-direction: column; }
+[data-view=grid] .card-thumb { width: 100%; aspect-ratio: 1; }
+[data-view=grid] .proposal-card:not(.intro, :has(.card-thumb))::before { content: ""; flex: none; aspect-ratio: 1; }
+[data-view=grid] .card-content { padding: 10px var(--inset) var(--inset); }
+[data-view=grid] :is(.card-text, .proposal-card:not(.own) .kind, .own .kind span:nth-child(n + 3)) { display: none; }
+.proposals[data-view=list] { --thumb: 84px; grid-template-columns: minmax(0, 1fr); }
+[data-view=list] .proposal-card { min-height: 56px; }
+[data-view=list] .card-thumb { width: var(--thumb); }
+[data-view=list] .card-content { display: grid; grid-template-columns: 2fr 3fr 250px; align-items: center; gap: var(--space); padding: var(--step) var(--space); }
+[data-view=list] .card-content:only-child { margin-left: var(--thumb); }
+[data-view=list] .card-text { -webkit-line-clamp: 1; grid-area: 1 / 2; }
+[data-view=list] .kind { grid-area: 1 / 3; text-align: right; }
+/* The first tile says what this is. It has the colour of the page, so it reads as the page and not as an
+   artwork, and its text starts where the text in the menu does. */
+.proposals { --in: calc(var(--space) + var(--inset)); }
+.proposals .intro { min-height: 0; background: none; }
+.proposals .intro::after { content: none; }
+.proposals .intro .card-content { display: block; margin: 0; padding: var(--inset) var(--in); }
+.intro p { display: block; max-width: var(--read); }
+.intro a { color: inherit; }
+.empty { grid-column: 1 / -1; padding: var(--inset) var(--in); }
+[data-view=grid] .intro { grid-column: span 2; }
+/* Up to four tiles beside each other it lies over all of them. */
+@media (width < 950px) { .proposals .intro { grid-column: 1 / -1; } }
+@media (width < 761px) {
+  body[data-view=home] #app { padding-bottom: var(--foot, 0px); }
+  .proposals { --in: calc(var(--step) + var(--inset)); }
+  .proposals .intro .card-content, .empty { padding-block: var(--in); }
   .proposal-card { --cut: 6px; }
-  .card-content { padding: 12px; }
-  .proposals[data-view] .intro { grid-column: 1 / -1; }
-  .proposals[data-view] .intro .card-content { padding: 20px; }
-  .proposals[data-view=list] .card-content { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .proposals[data-view=list] .card-text { display: none; }
-  .proposals[data-view=list] .kind { grid-area: auto; text-align: left; }
+  .proposal-card:not(.intro) { font-size: var(--small); }
+  [data-view=list] .card-content { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 0; padding: var(--inset); }
+  [data-view=list] .card-text { display: none; }
+  [data-view=list] .kind { grid-area: auto; text-align: left; }
 }
 
-/* Sign-in, years and account */
-.narrow:not(.edit-page) { --bg: var(--ground); max-width: 448px; margin: clamp(32px, 12svh, 160px) auto; background: var(--paper); padding: var(--gap); }
-.narrow:not(.edit-page) p { margin-top: var(--space); }
-.choose { display: flex; flex-wrap: wrap; gap: var(--step); }
-.call { display: flex; align-items: center; justify-content: space-between; gap: var(--space); }
-.days { display: grid; grid-template-columns: 1fr 1fr; gap: var(--step); margin-top: var(--space); }
-.days label { display: grid; gap: var(--step); }
-.days input { font-weight: 400; }
-.here { font-weight: var(--strong); }
-@media (max-width: 760px) { .site:has(.here) .name { font-weight: 400; } }
-#shared { flex-wrap: wrap; }
-#shared input { flex: 1 1 200px; }
-.season-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space); }
-.season-head form { flex-wrap: wrap; }
-.season-stats { color: var(--muted); }
-.panel { padding-top: var(--block); border-top: 1px solid var(--line); margin-top: var(--block); }
-.panel > h2 { margin-bottom: var(--step); }
-.panel .actions { margin-top: var(--space); }
+/* ---------- an artwork ----------
+   Name, kind and intro as in the list, then the concept beside the first picture, the facts under the
+   shorter of the two, the other pictures as a wall, and what more is said about it. */
+body[data-view=dream] { --link: var(--text); }
+.project-page, .project { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--block); }
+.project-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space) var(--gap); align-items: start; }
+.project-by { margin-top: var(--tight); }
+.project-meta { color: var(--muted); }
+.project-intro { margin-top: var(--step); max-width: var(--read); }
+.private-notice { margin-top: var(--space); }
+.project-side { display: flex; align-items: center; gap: var(--space); min-height: var(--control); }
+.eye { color: var(--muted); }
+.eye svg { display: block; width: var(--icon); height: var(--icon); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* The two sides of a page stand at its top right, as plates like those of the menu. */
+.project-tabs { display: flex; border-radius: var(--radius); overflow: hidden; background: var(--bg); }
+.project-tabs button { min-height: var(--control); padding-inline: var(--space); border-radius: 0; font-weight: var(--strong); }
+.project-tabs span { font-weight: 400; margin-left: var(--tight); }
+:is(.details, .more, .halves) { display: grid; grid-template-columns: var(--halves); gap: var(--block) var(--gap); align-items: start; }
+:is(.idea, .facts, .more) dt { margin-bottom: var(--tight); }
+:is(.idea, .facts, .more) dd { max-width: var(--read); }
+.facts { display: grid; grid-template-columns: var(--halves); gap: var(--block); }
+.facts > div:has(dd > :nth-child(2), li) { grid-column: 1 / -1; }
+.pic { display: block; }
+.cover-picture img { width: 100%; aspect-ratio: var(--ratio); max-height: 80svh; object-fit: cover; }
+@media (width >= 761px) {
+  .details[data-facts] { grid-template-rows: auto 1fr; }
+  .details[data-facts=left] :is(.idea, .facts), .details[data-facts=right] .idea { grid-column: 1; }
+  .details[data-facts] .cover-picture, .details[data-facts=right] .facts { grid-column: 2; }
+  .details[data-facts] .facts { grid-row: 2; }
+  .details[data-facts=left] .cover-picture, .details[data-facts=right] .idea { grid-row: 1 / span 2; }
+}
+/* The wall: rows from edge to edge, each as high as its pictures need. Only where a row would be higher
+   than the window is something cut away, the same at the top and at the bottom. --between is the one gap. */
+.pictures { --between: var(--step); display: grid; gap: var(--between); }
+.picture-row { display: flex; align-items: flex-start; gap: var(--between); }
+.picture-row > * { flex: calc(10 * var(--ratio)) 1 0; min-width: 0; }
+.picture-row img { width: 100%; aspect-ratio: var(--ratio); max-height: 80svh; object-fit: cover; }
+@media (width >= 761px) { .picture-row.tall { width: calc(50% - var(--gap) / 2); } .picture-row.tall img { max-height: 120svh; } }
 
-/* Admin */
-.admin h1, .review h1 { margin-bottom: var(--space); }
-.table { width: 100%; border-collapse: collapse; text-align: left; }
-.table th { color: var(--muted); font-weight: var(--strong); }
-.table :is(th, td) { border-bottom: 1px solid var(--line); }
-.projects { margin-top: var(--space); }
-.projects :is(th, td) { padding-block: 10px; }
+/* A band of the page has its own ground, from edge to edge. Dark is private: what only the artists and the
+   art team read. */
+.band, .night { color: var(--text); border-image: conic-gradient(var(--ground) 0 0) fill 0 / 0 / 0 100vmax; padding-block: var(--band); }
+.deep { --ground: var(--dune); }
+.night {
+  color-scheme: dark;
+  --ground: var(--night); --bg: #3a2f23; --text: var(--cream); --muted: #bcae9d; --line: #463a2d; --edge: #75675a; --rule: #8c7d6e; --accent: #e6a273; --on-accent: var(--night); --danger: #ff9c85;
+}
+body[data-view=dream] #app:has(.inside:not([hidden])) { padding-bottom: 0; }
+.inside { margin-top: var(--space); padding-bottom: calc(var(--band) + var(--foot, 0px)); }
+.inside > dl, .inside > .chat-message:first-of-type { margin-top: var(--space); }
+.inside dl > div, .chat-message, .chat-form { display: grid; grid-template-columns: var(--split); gap: var(--tight) var(--gap); border-top: 1px solid var(--line); padding-block: var(--inset); }
+.inside dd, .chat-message-body { max-width: var(--read); }
+.sums { border-collapse: collapse; width: 100%; }
+.sums td { vertical-align: top; }
+.sums .num { padding-left: var(--step); }
+.sums .total { font-weight: var(--strong); }
+.chat-message-author { display: block; font-weight: var(--strong); }
+.chat-message time, .chat-empty, .chat-message.log { color: var(--muted); }
+.chat-empty { margin-top: var(--space); }
+.chat-form { margin-top: var(--space); }
+.chat-form label { font-weight: var(--strong); }
+.chat-form textarea { min-height: 120px; }
+.chat-bottom { display: flex; align-items: center; justify-content: space-between; gap: var(--step); margin-top: var(--step); }
+@media (width < 761px) {
+  .project-page, .project { gap: var(--space); }
+  .project-header { grid-template-columns: minmax(0, 1fr); }
+  .project-tabs, .project-tabs button { flex: 1; }
+  .pictures { --between: var(--tight); }
+  body[data-view=dream] #app:not(:has(.inside:not([hidden]))) { padding-bottom: calc(var(--foot, 0px) + var(--band)); }
+  .chat-message-author { display: inline; margin-right: var(--step); }
+  .chat-bottom { display: grid; justify-content: stretch; }
+  .chat-bottom button { justify-self: stretch; }
+}
+
+/* ---------- the form ----------
+   The artwork's page with its answers missing. Every field is a plate with the question over it, and stays
+   one while it is written in; what is optional is paler. A field grows with its text. It reaches a little
+   outside the page, so what is written in it starts where the question does. */
+body[data-view=edit] { --out: calc(-1 * var(--inset)); }
+body[data-view=edit] #app { padding-bottom: 0; }
+.fill { gap: 0; }
+.band { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--block); }
+.band:first-of-type { padding-top: var(--step); }
+.slots { display: grid; align-content: start; gap: var(--block); min-width: 0; }
+.slot { display: grid; align-content: start; min-width: 0; }
+.name:not(.head, .bar *) { font-weight: var(--strong); }
+.control { display: grid; align-content: start; gap: var(--step); margin-top: var(--step); min-width: 0; }
+.fill :where(input:not([type=checkbox], [type=radio], [type=file]), select, textarea, .editor-body, .add-picture, .add-file) {
+  width: calc(100% + 2 * var(--inset)); max-width: none; height: auto; min-height: var(--control); margin-inline: var(--out); padding: 10px var(--inset);
+  border-radius: var(--radius); background-color: var(--bg); line-height: inherit;
+}
+.fill textarea { display: block; }
+.fill select { padding-right: calc(2 * var(--inset) + var(--step)); }
+.fill :is(.editor-body, textarea[data-field]:not([data-short]), textarea[data-words], #description) { min-height: 64px; }
+.fill .strong { font-weight: var(--strong); }
+.fill :is(.optional :is(input, select, textarea, .editor-body), .add-file) { background-color: color-mix(in oklab, var(--bg) 50%, var(--ground)); }
+.fill input[type=number] { appearance: textfield; }
+.fill input::-webkit-inner-spin-button { display: none; }
+.editor-body { white-space: break-spaces; font-variant-ligatures: none; }
+.editor-body li { position: relative; }
+.editor-body img { max-height: 60vh; }
+.editor-body .ProseMirror-selectednode { background: var(--ground); }
+.ProseMirror-hideselection *::selection { background: transparent; }
+.ProseMirror-hideselection { caret-color: transparent; }
+/* The same tile as in the list, and as large: it lies on the list's own grid, of which only its place shows. */
+.fill-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--step); min-width: 0; overflow: clip; }
+.fill-card .proposals { width: 100vw; }
+.choices { display: flex; flex-wrap: wrap; gap: var(--tight); margin-inline: var(--out); }
+.choice { position: relative; display: block; cursor: pointer; }
+.choice span { display: flex; align-items: center; min-height: var(--control); padding-inline: var(--inset); border-radius: var(--radius); background: var(--bg); }
+/* A number or a few words with their name or unit in the same plate. */
+.unit { display: flex; align-items: center; gap: var(--step); flex: 1; min-width: 0; min-height: var(--control); padding-inline: var(--inset); background: var(--bg); border-radius: var(--radius); cursor: text; }
+.unit span { color: var(--muted); }
+.fill .unit input { flex: 1; width: 0; min-height: 0; margin: 0; padding: 0; background: none; box-shadow: none; }
+.sides { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--tight); margin-inline: var(--out); }
+.side-name { display: block; padding-inline: var(--inset); color: var(--muted); }
+.or-none { display: flex; flex-wrap: wrap; gap: var(--tight); margin-inline: var(--out); }
+/* Ticked away: the box is all that is left. */
+.none :is(.unit, .editor, [data-words]) { display: none; }
+.file-row { display: flex; gap: var(--step); margin-inline: var(--out); }
+.fill .file-row input:not([type=file]) { flex: 1; width: auto; margin: 0; }
+.fill .add-file { position: relative; display: block; color: var(--muted); cursor: pointer; }
+.people { list-style: none; }
+:is(.people, .file-list) button { min-width: var(--control); min-height: var(--control); margin-block: -10px; }
+/* The pictures, each with what can be done to it underneath, and the empty frame that takes the next ones. */
+.fill .pictures { margin-inline: var(--out); }
+.fill .pictures:empty { display: none; }
+.frame { position: relative; }
+.frame .cover { position: absolute; top: var(--tight); left: var(--tight); }
+.coming img { opacity: 0.4; }
+.pic-foot { display: flex; background: var(--bg); box-shadow: inset 0 -1px var(--rule); }
+.pic-foot .unit { background: none; }
+.pic-foot .unit:not(:has(:focus)) { box-shadow: none; }
+.pic-foot button { flex: none; width: var(--control); height: var(--control); border-radius: 0; }
+.fill .add-picture { position: relative; display: grid; place-content: center; min-height: 180px; cursor: pointer; }
+.fill .done .add-picture { min-height: 64px; }
+/* Only for the art team: the name of a group on the left, its questions in two columns beside it. */
+.group { display: grid; grid-template-columns: var(--split); gap: var(--space) var(--gap); border-top: 1px solid var(--line); padding-top: var(--space); }
+.cells { display: grid; grid-template-columns: var(--halves); gap: var(--block) var(--gap); align-items: start; }
+.cells [data-slot=budget] { grid-column: 1 / -1; }
+/* Beside each other, the fields start on one line however long what stands over them is. */
+@media (width >= 761px) {
+  .cells { row-gap: 0; margin-bottom: calc(-1 * var(--block)); align-items: stretch; }
+  .cells .slot { grid-row: span 4; grid-template-rows: subgrid; padding-bottom: var(--block); }
+}
+.budget { --amount: 96px; --source: 140px; width: calc(100% + 2 * var(--inset)); margin-inline: var(--out); border-collapse: separate; border-spacing: 0 var(--tight); }
+.budget th, .budget td span { color: var(--muted); font-weight: 400; text-align: left; padding-inline: var(--inset); }
+.budget th.num { text-align: right; }
+.budget td { padding-right: var(--tight); }
+.fill .budget :is(input, select) { width: 100%; margin: 0; }
+.b-remove { width: var(--control); height: var(--control); }
+.budget-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space); margin-inline: var(--out); padding-right: calc(var(--control) + var(--tight)); }
+.fill > .actions { padding-block: var(--block) 0; }
+@media (width >= 761px) {
+  .budget td:is(:nth-child(2), :nth-child(3)) { width: var(--amount); }
+  .budget td:nth-child(4) { width: var(--source); }
+  .budget td:last-child { width: var(--control); padding: 0; }
+  .budget td span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+}
+@media (width < 761px) {
+  /* An even grid, the last one filling its row. */
+  .choices { display: grid; grid-template-columns: 1fr 1fr; }
+  .choice:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .or-none .choice { flex: 1 1 auto; }
+  /* A line of the budget: what it is and the button that takes it away, then the amounts, each under its name. */
+  .budget, .budget tbody { display: block; }
+  .budget thead { display: none; }
+  .budget tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.1fr) var(--control); gap: var(--tight); align-items: end; margin-bottom: var(--space); }
+  .budget tr > td { padding: 0; }
+  .budget td:first-child { grid-area: 1 / 1 / 2 / 4; }
+  .budget td:last-child { grid-area: 1 / 4; }
+  .budget td:nth-child(4) { grid-column: 3 / 5; }
+  .budget td span { display: block; }
+  .budget-foot { padding-right: var(--inset); }
+}
+
+/* ---------- a page that is not there, and a new proposal ---------- */
+body[data-view=missing] { background: var(--bg) url("ground.jpg") center top / cover no-repeat fixed; }
+.narrow { max-width: 448px; margin: clamp(32px, 12svh, 160px) auto; background: color-mix(in srgb, var(--cream) 96%, transparent); }
+main.narrow { padding: var(--gap); }
+.narrow > * + * { margin-top: var(--space); }
+.choose { display: flex; flex-wrap: wrap; gap: var(--step); }
+
+/* ---------- admin ---------- */
+/* The second column starts where what stands beside a name does. */
+.projects :is(thead, tbody) { display: block; }
+.projects tr { display: grid; grid-template-columns: calc((100% - var(--gap)) / 3) minmax(0, 1fr) auto; column-gap: var(--gap); border-bottom: 1px solid var(--line); padding-block: 10px; }
+.projects :is(th, td) { border: 0; }
 .projects :is(th, td):last-child { text-align: right; }
-.projects td:first-child { width: calc((100% + 2 * var(--gap)) / 3); }
-.projects tr:last-child td { border: 0; }
-.panel-summary, .roles, .people-list { list-style: none; margin-bottom: var(--space); }
+.projects tbody tr:last-child { border: 0; }
+.projects + .panel { margin-top: var(--step); }
+.call { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--step) var(--space); }
+.days { display: grid; grid-template-columns: 1fr 1fr; gap: var(--step); }
+.days label { display: grid; gap: var(--step); font-weight: var(--strong); }
+.days input { font-weight: 400; }
+#shared input { flex: 1 1 200px; }
+.roles, .people-list { list-style: none; }
 .roles { display: grid; gap: var(--step); }
 .people-list li { display: grid; grid-template-columns: minmax(0, 1fr) 160px 100px; gap: var(--step); align-items: center; border-top: 1px solid var(--line); padding-block: var(--step); }
 .people-list .secondary { justify-self: stretch; }
-@media (min-width: 761px) {
-  .admin .panel { display: grid; }
-  .admin .panel > :not(h2) { grid-column: 2; }
-}
-@media (max-width: 760px) {
-  .season-head form, #add-person select { width: 100%; }
+@media (width < 761px) {
   .people-list li { grid-template-columns: 1fr 1fr; }
   .people-list li > :first-child { grid-column: 1 / -1; }
-  .projects td:first-child { width: 48%; padding-right: var(--step); }
 }
 
-/* Review. Keep the table in the page scroll and all controls in the DOM at every size. */
-.review { container-type: inline-size; }
-.review-bar, .review-sort { display: grid; grid-template-columns: 170px 1fr 160px auto auto; gap: var(--step); margin-bottom: var(--step); }
-.review-bar > *, .review-sort > * { width: 100%; }
-.review-sort { display: none; }
-/* What is waiting, and for whom. Each shows only its own rows. */
-.needs { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--step); margin-bottom: var(--step); }
-.needs button { display: flex; justify-content: space-between; align-items: center; gap: var(--step); min-height: var(--control); padding-inline: 12px; border-radius: var(--radius); background: var(--bg); text-align: left; }
+/* ---------- the questions of an event ---------- */
+.form-editor .head { margin-top: var(--step); }
+.form-editor h2.head { margin-top: var(--block); }
+.questions { margin-top: var(--step); list-style: none; }
+.q { position: relative; display: grid; gap: var(--tight) var(--gap); border-top: 1px solid var(--line); padding-block: var(--space); cursor: pointer; }
+.q.open, .frozen .q { cursor: default; }
+.q:not(.open) { grid-template-columns: var(--split); }
+/* Room for Edit within the answer, so the columns stay where they are. */
+.q:not(.open) > :is(div, p) { padding-right: 56px; }
+.q-open { position: absolute; top: var(--tight); right: 0; }
+.q-meta { color: var(--muted); }
+.q-add { margin-top: var(--space); }
+.q-line { display: flex; gap: var(--step); }
+.q-line input { flex: 1; }
+.q-line .f-limit { flex: 0 0 160px; }
+.q-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--step) var(--block); }
+.q-foot .buttons { margin-left: auto; column-gap: var(--space); }
+@media (width < 761px) {
+  .q-line { flex-wrap: wrap; }
+  .q-line > :is(.f-name, .f-desc, .f-template, .file-button) { flex: 1 1 100%; }
+  .q-line > :is(.f-kind, .f-limit) { flex: 1 1 0; }
+  .q-foot .buttons { width: 100%; margin-left: 0; justify-content: space-between; }
+}
+
+/* ---------- the art team's table ----------
+   Where there is room every artwork is one low row, with the names of the columns on top: their order and
+   widths are in review.ts. Where there is not, a row has two lines or more, and each control says what it is. */
+.review { --field-line: transparent; container-type: inline-size; }
+.review-bar, .needs, .review-sort { display: grid; gap: var(--step); margin-bottom: var(--step); }
+.review-bar { grid-template-columns: 170px minmax(0, 1fr); }
+/* All that narrows the list down stands together, and looks the same when it is on. */
+.needs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.needs button { display: flex; justify-content: space-between; align-items: center; gap: var(--step); min-height: var(--control); padding-inline: var(--inset); border-radius: var(--radius); text-align: left; }
+.needs button:not([aria-pressed=true]) { background-color: var(--bg); }
 .needs span { font-weight: var(--strong); }
-.needs [aria-pressed=true] { background: var(--text); color: var(--bg); }
-.count { display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; height: var(--control); background: var(--ground); z-index: 2; }
-/* One low row for each artwork: it is a list to look down, not a page for each. */
-.review-table { table-layout: fixed; }
-.review-table :is(td, th) { padding: 4px 6px; }
+.review-sort { display: none; grid-template-columns: 1fr 1fr; }
+.review-sort > * { width: 100%; }
+.count { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: var(--space); min-height: var(--control); background: var(--ground); }
+#r-saved:not(:empty)::before { content: "· "; }
+.review-table { --low: 36px; --thumb: 40px; table-layout: fixed; }
+.review-table :is(td, th) { padding: var(--tight) 6px; vertical-align: middle; }
+.review-table :is(td, th):first-child { padding-left: 0; }
+.review-table :is(td, th):last-child { padding-right: 0; }
 .review-table th { position: sticky; top: var(--control); z-index: 1; background: var(--ground); }
 .review-table th button { text-align: inherit; min-height: 32px; }
 .review-table th[aria-sort] { color: var(--accent); }
-.review-table td { vertical-align: middle; }
-.review-table :first-child:is(td, th) { padding-left: 0; }
-.review-table :last-child:is(td, th) { padding-right: 0; }
-.review-table :is(a, select, input, textarea, button) { scroll-margin-top: calc(3 * var(--control)); }
-.c-kind { width: 112px; }
-.c-num { width: 96px; text-align: right; font-variant-numeric: tabular-nums; }
-.c-date { width: 64px; }
-.c-latest { width: 152px; }
-.c-escort { width: 112px; }
-.c-score { width: 70px; }
-.c-notes { width: 166px; }
-.c-decision { width: 106px; }
-.c-shown { width: 48px; text-align: center; }
-.c-art a { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 10px; align-items: center; }
-.c-art img, .noimg { width: 40px; height: 40px; object-fit: cover; background: var(--mat); }
+.review-table :is(a, select, textarea, input, button) { scroll-margin-top: calc(3 * var(--control)); }
+.c-num { text-align: right; font-variant-numeric: tabular-nums; }
+.c-art a { display: grid; grid-template-columns: var(--thumb) minmax(0, 1fr); gap: var(--step); align-items: center; }
+.c-art :is(img, .noimg) { width: var(--thumb); height: var(--thumb); object-fit: cover; background: var(--dune); }
 .c-art .muted { display: block; }
-.c-art :is(strong, .muted), .c-latest a, .c-kind { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.review-table :is(td, th).c-kind { display: table-cell; }
-/* A year that is over and never had notes or decisions shows none. */
-.bare :is(.c-escort, .c-score, .c-notes, .c-decision) { display: none; }
+.c-art :is(strong, .muted), .c-latest a, .c-kind > span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .c-latest a { text-decoration: underline 1px; text-underline-offset: 3px; }
 .plain-note { white-space: pre-line; }
-.publication { display: grid; place-items: center; height: 36px; cursor: pointer; }
-.review-table :is(select, textarea) { width: 100%; height: 36px; min-height: 36px; padding-inline: 6px; } .review-table select { padding-right: 20px; background-position: calc(100% - 11px) 50%, calc(100% - 6px) 50%; }
-.review-table textarea { display: block; height: auto; padding-block: 7px; resize: none; }
-.review-table [aria-invalid=true] { box-shadow: inset 0 0 0 1px var(--danger); }
-.cell-error { margin-top: var(--step); }
-/* Where there is no room for all columns, what the team fills in stands on a second line under the facts,
-   and an empty field says what it is. */
-@container (max-width: 1099px) {
-  .review-table :is(table, thead, tbody), .review-table { display: block; }
-  .review-table tr { display: grid; grid-template-columns: minmax(0, 1fr) 106px 88px 68px 124px 36px; gap: 4px 12px; align-items: center; padding-block: 6px; border-top: 1px solid var(--line); }
-  .review-table thead { position: sticky; top: var(--control); z-index: 1; background: var(--ground); }
-  .review-table thead tr { border: 0; padding-block: 0; }
-  .review-table :is(td, th), .review-table :is(td, th).c-kind { display: block; width: auto; padding: 0; border: 0; position: relative; }
-  .review-table th, .review-table th.c-kind { position: static; }
-  .review-table th:is(.c-escort, .c-score, .c-notes, .c-decision), .review-table.bare td:is(.c-escort, .c-score, .c-notes, .c-decision), .review-table td:empty, .c-notes:has(.plain-note:empty) { display: none; }
-  .review-table td:is(.c-escort, .c-score, .c-notes, .c-decision) { grid-row: 2; }
-  .review-table td.c-notes { grid-column: 1; margin-left: 50px; }
-  .review-table td.c-escort { grid-column: 2 / span 2; }
-  .review-table td.c-score { grid-column: 4; }
-  .review-table td.c-decision { grid-column: 5 / span 2; }
-  .c-kind { grid-column: 2; } .c-num { grid-column: 3; } .c-date { grid-column: 4; } .c-latest { grid-column: 5; } .c-shown { grid-column: 6; }
-  .review-table td:has(option:first-child:checked)::before { content: attr(data-label); position: absolute; left: 7px; top: 8px; color: var(--muted); pointer-events: none; }
+.cell { display: flex; align-items: center; min-height: var(--low); border-radius: var(--radius); background: var(--bg); cursor: pointer; }
+.cell.still { background: none; cursor: auto; }
+.cell-name { flex: none; color: var(--muted); }
+.cell :is(select, textarea) { --inset: 6px; flex: 1; width: 100%; height: auto; min-height: var(--low); background-color: transparent; }
+.cell textarea { padding-block: calc((var(--low) - 1.4em) / 2); }
+.cell select { padding-right: 20px; }
+[data-keys] .cell :focus { box-shadow: none; }
+.cell:has([aria-invalid=true]) { box-shadow: inset 0 -2px var(--danger); }
+.c-shown { text-align: center; }
+.c-shown .cell { justify-content: center; background: none; }
+@container (width >= 1160px) { .cell-name { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; } }
+@container (width < 1160px) {
+  .needs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .review-sort { display: grid; }
+  .review-table, .review-table tbody { display: block; }
+  .review-table :is(thead, colgroup) { display: none; }
+  .review-table { --low: var(--control); }
+  .review-table tr {
+    display: grid; align-items: center; gap: var(--tight) var(--step); padding-block: var(--step); border-top: 1px solid var(--line);
+    grid-template: "art kind asks latest latest shown" "notes escort escort score decision decision" / minmax(0, 1fr) 112px 96px 92px 56px 96px;
+  }
+  .review-table td { display: block; min-width: 0; padding: 0; border: 0; }
+  .review-table td:is(:empty, .c-date) { display: none; }
+  .c-art { grid-area: art; } .c-kind { grid-area: kind; } .c-num { grid-area: asks; } .c-latest { grid-area: latest; } .c-shown { grid-area: shown; }
+  .c-notes { grid-area: notes; } .c-escort { grid-area: escort; } .c-score { grid-area: score; } .c-decision { grid-area: decision; }
+  .cell { padding-left: var(--step); }
+  .cell.still { gap: var(--step); padding: 0; }
+  .c-shown .cell { gap: var(--step); justify-content: flex-end; padding: 0; }
+  .c-latest a { line-height: var(--control); }
 }
-@container (min-width: 1100px) { .c-notes ::placeholder { color: transparent; } }
-@container (max-width: 700px) {
-  .needs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .review-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .review-sort { display: grid; grid-template-columns: 1fr 1fr; }
-  #r-csv { grid-column: 1 / -1; }
-  .review-table thead { display: none; }
-  .review-table tr { display: flex; flex-wrap: wrap; gap: 4px 12px; padding-block: 8px; }
-  .review-table td.c-art { flex: 1 0 100%; }
-  .review-table td:is(.c-kind, .c-num, .c-date, .c-latest) { color: var(--muted); }
-  .review-table td.c-kind { margin-left: 50px; }
-  .review-table td.c-date { display: none; }
-  .review-table td:is(.c-escort, .c-decision) { flex: 1 1 30%; }
-  .review-table td.c-score { flex: 0 1 72px; }
-  .review-table td.c-notes { flex: 1 0 70%; margin: 0; }
-  .review-table td.c-shown:has(input) { order: 1; }
-  .review-table td.c-shown:not(:has(input)) { display: none; }
+@container (width < 700px) {
+  .review-bar, .needs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .review-table tr { grid-template: "art art" "kind latest" "asks latest" "escort score" "notes notes" "decision shown" / minmax(0, 1fr) 140px; }
+  .review-table.bare tr { grid-template-areas: "art art" "kind latest" "asks shown"; }
+  .count .muted { display: none; }
+  .c-num { text-align: left; }
+  .review-table td:is(.c-kind, .c-num) { padding-left: calc(var(--thumb) + var(--step)); color: var(--muted); }
 }
