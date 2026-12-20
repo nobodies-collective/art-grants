@@ -171,7 +171,7 @@ hr { border: 0; border-top: 1px solid var(--line); }
   .row input, .savebar .hint, .q-foot .buttons { width: 100%; }
   .q-foot .buttons { justify-content: space-between; }
   .q-line { flex-wrap: wrap; }
-  .q-line > .f-name, .q-line > .f-template, .q-line > .file-button { flex: 1 1 100%; }
+  .q-line > :is(.f-name, .f-desc, .f-template, .file-button) { flex: 1 1 100%; }
   .q-line > .f-kind, .q-line > .f-limit { flex: 1 1 0; }
   .q-foot .buttons { margin-left: 0; }
 }
