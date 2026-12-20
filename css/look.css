@@ -58,7 +58,7 @@ body:is([data-view=home], [data-view=dream]) .bar { position: sticky; top: 0; }
 /* Only while a typography is being tried (trial.ts). */
 .trial { position: fixed; left: var(--space); bottom: var(--space); z-index: 5; }
 .trial button { font-weight: var(--strong); }
-@media (width < 761px) { .trial { inset: var(--step) var(--step) auto auto; } }
+@media (width < 761px) { .trial { inset: var(--step) var(--step) auto auto; } body:has(> .trial) { padding-top: calc(var(--control) + 2 * var(--step)); } }
 
 /* ---------- the list ----------
    A collage from edge to edge: two tiles beside each other on a phone, and one more for every 190 px the

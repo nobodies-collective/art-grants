@@ -1,0 +1,29 @@
+/* Sign shop · Tilt Warp and Inter */
+@import url("/fonts/type/tilt/fonts.css");
+:root {
+  --body: 16px; --head: 28px; --small: 14px;
+  --strong: 605; --heavy: 690; --read: 35em;
+}
+body { line-height: 1.5; font-feature-settings: "cv11"; }
+.bar, .review, .savebar, .hint, .kind, .card-text, .project-header .tags, time, .project-meta { font-size: var(--small); line-height: 1.4; }
+.review, .table, .budget, .budget-foot, .facts, .sums, time, input[type=number] { font-variant-numeric: tabular-nums; }
+.night { --strong: 570; font-weight: 375; }
+
+.head, .card-content h2, .idea dt, .more dt, .group h3, .intro p, .fill #title {
+  font-family: "Tilt Warp", sans-serif; font-weight: 400; line-height: 1.2; text-wrap: balance;
+}
+.bar .name, .c-art strong { font: 400 16px/1.2 "Tilt Warp", sans-serif; }
+.project-header > :first-child { container-type: inline-size; }
+.project-title {
+  font-size: clamp(40px, 24px + 4.4cqi, 74px); line-height: 1.02;
+  letter-spacing: -.02em; margin: .04em 0 8px; text-box: trim-start cap alphabetic;
+}
+.words .project-title { font-size: clamp(33px, 11cqi, 60px); }
+.project-intro, .intro p { font-size: 18px; line-height: 1.33; text-wrap: balance; }
+.project-intro { margin-top: 14px; }
+.idea dt, .more dt, .group h3, .fill #title { font-size: 20px; }
+:is(.detail-answer, .chat-message-body, .editor-body) > * + * { margin-top: 12px; }
+.detail-answer :is(ul:not(.file-list), ol) li + li { margin-top: 6px; }
+.card-content h2 { font-size: clamp(16px, 1.5vw, 18px); letter-spacing: -.015em; }
+[data-view=list] h2 { font-size: clamp(17px, 1.5vw, 20px); -webkit-line-clamp: unset; }
+.facts dt { font-size: var(--small); line-height: 24px; }
