@@ -158,7 +158,7 @@ body[data-view=edit] #app { padding-bottom: 0; }
 .budget td:last-child { width: 28px; padding: 0; }
 .b-remove { width: 28px; min-height: var(--control); }
 .budget-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space); margin-inline: calc(-1 * var(--pad)); padding-right: 32px; }
-/* What is asked, what is left and whether it is saved stay at the bottom of the window. */
+/* Saving and sending stay at the bottom of the window. */
 .fillbar {
   position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--step);
   margin-inline: calc(50% - 50vw); padding: var(--step) var(--space) var(--space); background: var(--ground);
@@ -169,16 +169,11 @@ body[data-view=edit] #app { padding-bottom: 0; }
 .form-error a { text-decoration: underline; }
 .fillbar button:is(.primary, .secondary) { height: auto; min-height: var(--control); }
 .fillbar .secondary { border: 0; background: var(--text); color: var(--bg); }
-.steps-left button { color: inherit; min-height: 28px; }
-.gems { display: flex; }
-/* A diamond for every answer that is needed, the same one as between the tiles. Each leads to its question. */
-.gems button { display: grid; place-items: center; width: 18px; height: 28px; }
-.gems button::before { content: ""; width: 9px; height: 9px; transform: rotate(45deg); box-shadow: inset 0 0 0 1px var(--muted); }
-.gems .next { margin-left: 10px; }
-.gems .done::before { background: var(--text); box-shadow: none; }
 
 @media (max-width: 760px) {
   .band, .night { padding-block: 28px; }
+  /* As large as the tile will be in the list. */
+  .fill-card .proposals { max-width: 195px; }
   .fill-top, .fill-head, .cells, .group { grid-template-columns: minmax(0, 1fr); }
   .cells .two { grid-column: auto; }
   /* An iPhone zooms the page in when a field with smaller letters than this is tapped. */
@@ -190,7 +185,6 @@ body[data-view=edit] #app { padding-bottom: 0; }
   .fill .budget td { width: auto; padding: 0; }
   .fillbar { padding: var(--step); }
     .fillbar .room { display: none; }
-  .gems { display: none; }
   .fillbar button:is(.primary, .secondary) { flex: 1 1 auto; }
 }
 
