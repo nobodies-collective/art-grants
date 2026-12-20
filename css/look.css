@@ -205,9 +205,6 @@ body:is([data-view=home], [data-view=dream]) .bar { position: sticky; top: 0; z-
 .plate { display: flex; align-items: center; gap: var(--space); min-height: var(--control); padding-inline: 12px; color: var(--text); border-radius: var(--radius); white-space: nowrap; }
 .plate, .bar :is(input, select, .views) { border: 0; background-color: rgb(250 245 238 / 80%); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .bar ::placeholder { color: color-mix(in oklab, var(--text) 85%, var(--bg)); }
-/* The letters are cut from paper, so they need no plate. */
-.bar .logo { display: block; height: var(--control); }
-.logo img { height: 100%; width: auto; }
 .bar .name { font: inherit; font-weight: var(--strong); letter-spacing: inherit; }
 .bar .primary { font-size: inherit; white-space: nowrap; }
 .steps { display: flex; gap: var(--step); }
@@ -260,8 +257,6 @@ main:not(.layout) { padding-top: var(--space); }
 .intro a { color: inherit; text-decoration: underline 1px; text-underline-offset: 3px; }
 .proposals[data-view] .intro.proposal-card:not(:has(.card-thumb))::before { content: none; }
 .proposals[data-view=grid] .intro { grid-column: span 2; }
-.intro .logo { width: 100%; height: auto; margin-bottom: 12px; }
-@media (min-width: 761px) { .proposals .intro .logo { display: none; } }
 .proposals[data-view=list] .intro .card-content:only-child { display: block; margin-left: 0; }
 .intro p { max-width: 70ch; }
 /* Its text starts where the text in the menu does. */
@@ -312,7 +307,7 @@ main:not(.layout) { padding-top: var(--space); }
   .controls { display: contents; }
   .controls .views { order: 3; flex: 0 0 auto; }
   .site { position: relative; padding-right: 30px; order: 2; }
-  .bar .logo { display: none; }
+  .site .event { display: none; }
   .site button { position: absolute; inset: 0; width: 100%; border-radius: inherit; }
   .controls input { order: 2; flex: 1 1 calc(100% - 130px); min-width: 0; }
   .controls select { order: 3; flex: 1 1 0; width: 0; padding-inline: 10px 24px; text-overflow: ellipsis; background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%; }
