@@ -84,15 +84,15 @@ body[data-view=home] #app { width: auto; padding-bottom: 0; }
 .kind span + span::before { content: " · "; }
 /* Your own come first and say so in a mark of the tile's own ink. */
 .own .kind { padding-top: 3px; }
-.own .kind span:first-child { padding: 1px 6px; margin-right: 6px; border-radius: var(--radius); background: var(--text); color: var(--bg); font-weight: var(--strong); white-space: nowrap; }
-.own .kind span:nth-child(2)::before { content: none; }
-/* The grid is for looking: only the name, and on your own what state they are in. The lines say the rest.
+.yours { padding: 1px 6px; margin-right: 6px; border-radius: var(--radius); background: var(--text); color: var(--bg); font-weight: var(--strong); white-space: nowrap; }
+.kind .yours + span::before { content: none; }
+/* The grid is for looking: only the name, and on your own that they are, with their state while they wait. The lines say the rest.
    Without a picture the colour takes its place, so the names in a row stay on one line. */
 [data-view=grid] .proposal-card { flex-direction: column; }
 [data-view=grid] .card-thumb { width: 100%; aspect-ratio: 1; }
 [data-view=grid] .proposal-card:not(.intro, :has(.card-thumb))::before { content: ""; flex: none; aspect-ratio: 1; }
 [data-view=grid] .card-content { padding: 10px var(--inset) var(--inset); }
-[data-view=grid] :is(.card-text, .proposal-card:not(.own) .kind, .own .kind span:nth-child(n + 3)) { display: none; }
+[data-view=grid] :is(.card-text, .proposal-card:not(.own) .kind, .own .kind span:not(.yours, .state)) { display: none; }
 .proposals[data-view=list] { --thumb: 84px; grid-template-columns: minmax(0, 1fr); }
 [data-view=list] .proposal-card { min-height: 56px; }
 [data-view=list] .card-thumb { width: var(--thumb); }
