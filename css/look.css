@@ -326,6 +326,13 @@ main:not(.layout) { padding-top: var(--space); }
 .auth .stack { margin-top: var(--block); }
 .auth .primary { justify-self: stretch; margin-top: var(--step); }
 .auth .link { justify-self: center; }
+.choose { display: flex; flex-wrap: wrap; gap: var(--step); }
+.call { display: flex; align-items: center; justify-content: space-between; gap: var(--space); }
+.days { display: grid; grid-template-columns: 1fr 1fr; gap: var(--step); margin-top: var(--space); }
+.days label { display: grid; gap: var(--step); }
+.days input { font-weight: 400; }
+.here { font-weight: var(--strong); }
+@media (max-width: 760px) { .site:has(.here) .name { font-weight: 400; } }
 #shared { flex-wrap: wrap; }
 #shared input { flex: 1 1 200px; }
 .season-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space); }
@@ -362,7 +369,7 @@ main:not(.layout) { padding-top: var(--space); }
 
 /* Review. Keep the table in the page scroll and all controls in the DOM at every size. */
 .review { container-type: inline-size; }
-.review-bar, .review-sort { display: grid; grid-template-columns: 112px 1fr 160px auto auto; gap: var(--step); margin-bottom: var(--step); }
+.review-bar, .review-sort { display: grid; grid-template-columns: 170px 1fr 160px auto auto; gap: var(--step); margin-bottom: var(--step); }
 .review-bar > *, .review-sort > * { width: 100%; }
 .review-sort { display: none; }
 /* What is waiting, and for whom. Each shows only its own rows. */

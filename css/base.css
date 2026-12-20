@@ -100,7 +100,10 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); f
 /* Page navigation */
 .login-bar { display: flex; align-items: center; flex-wrap: wrap; }
 .page-links a, .page-links button { display: flex; align-items: center; min-height: var(--control); }
-.page-links [aria-current] { font-weight: var(--strong); }
+/* Where you are stands out in the menu, so the page itself need not say it. */
+.bar .page-links { gap: 0; padding: 0; overflow: hidden; }
+.page-links :is(a, button) { padding-inline: 10px; }
+.page-links [aria-current] { font-weight: var(--strong); background: var(--text); color: var(--bg); }
 .login-bar { padding: var(--space); background: var(--bg); gap: var(--step) var(--space); }
 
 /* Writing and reading share a measure, including text from the editor. */
