@@ -343,6 +343,9 @@ main:not(.layout) { padding-top: var(--space); }
 .narrow:not(.edit-page) p { margin-top: var(--space); }
 .auth .stack { margin-top: var(--block); }
 .auth .primary { justify-self: stretch; margin-top: var(--step); }
+.auth .link { justify-self: center; }
+#shared { flex-wrap: wrap; }
+#shared input { flex: 1 1 200px; }
 .season-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space); }
 .season-head form { flex-wrap: wrap; }
 .season-stats { color: var(--muted); }
