@@ -47,10 +47,12 @@
   --control: 42px;
   --icon: 20px;
   --radius: 4px;
+  /* The corners of tiles and pictures, cut at 45 degrees. */
+  --cut: 8px;
 }
 /* On a phone there is one column, and a finger instead of a pointer. */
 @media (width < 761px) {
-  :root { --control: 44px; --band: 28px; --halves: minmax(0, 1fr); --split: minmax(0, 1fr); }
+  :root { --control: 44px; --band: 28px; --halves: minmax(0, 1fr); --split: minmax(0, 1fr); --cut: 6px; }
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; scrollbar-width: none; }
@@ -83,7 +85,7 @@ img { display: block; max-width: 100%; height: auto; }
 .muted, .hint, .back { color: var(--muted); }
 .hint { font-weight: 400; }
 :is(.editor-body, .detail-answer, .chat-message-body) > * + * { margin-top: 1em; }
-:is(.editor-body, .detail-answer, .chat-message-body) :is(ul, ol):not(.file-list) { padding-left: 1.4em; }
+:is(.editor-body, .detail-answer, .chat-message-body) :is(ul, ol):not(.file-list, .tags) { padding-left: 1.4em; }
 blockquote { border-left: 2px solid var(--edge); padding-left: var(--space); color: var(--muted); }
 pre { white-space: pre-wrap; }
 hr { border: 0; border-top: 1px solid var(--line); }

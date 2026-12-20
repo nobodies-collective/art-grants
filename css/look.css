@@ -55,6 +55,11 @@ body:is([data-view=home], [data-view=dream]) .bar { position: sticky; top: 0; }
 /* No room for both beside the name; the list has the button too. */
 @media (width < 350px) { .bar:has(#find) .apply { display: none; } }
 
+/* Only while a typography is being tried (trial.ts). */
+.trial { position: fixed; left: var(--space); bottom: var(--space); z-index: 5; }
+.trial button { font-weight: var(--strong); }
+@media (width < 761px) { .trial { inset: var(--step) var(--step) auto auto; } }
+
 /* ---------- the list ----------
    A collage from edge to edge: two tiles beside each other on a phone, and one more for every 190 px the
    window grows. Each stands on a colour from its own picture (shared/tone.ts). Its corners are cut at 45
@@ -63,7 +68,6 @@ body[data-view=home] #app { width: auto; padding-bottom: 0; }
 .proposals { --tile: 190px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(50%, var(--tile)), 1fr)); }
 .proposal-card {
   --muted: color-mix(in oklab, var(--text) 78%, var(--bg));
-  --cut: 8px;
   position: relative; display: flex; min-width: 0; background: var(--bg); color: var(--text); overflow: hidden;
 }
 /* Drawn over the tile, not clipped out of it: a clipped edge leaves a hairline between the rows. */
@@ -116,7 +120,6 @@ body[data-view=home] #app { width: auto; padding-bottom: 0; }
   body[data-view=home] #app { padding-bottom: var(--foot, 0px); }
   .proposals { --in: calc(var(--step) + var(--inset)); }
   .proposals .intro .card-content, .empty { padding-block: var(--in); }
-  .proposal-card { --cut: 6px; }
   .proposal-card:not(.intro) { font-size: var(--small); }
   [data-view=list] .card-content { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 0; padding: var(--inset); }
   [data-view=list] .card-text { display: none; }
@@ -124,8 +127,8 @@ body[data-view=home] #app { width: auto; padding-bottom: 0; }
 }
 
 /* ---------- an artwork ----------
-   Name, kind and intro as in the list, then the concept beside the first picture, the facts under the
-   shorter of the two, the other pictures as a wall, and what more is said about it. */
+   Its first picture leads, then comes what is said about it beside the other pictures, and those that find no
+   room there are a wall. */
 body[data-view=dream] { --link: var(--text); }
 .project-page, .project { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--block); }
 .project-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space) var(--gap); align-items: start; }
@@ -140,19 +143,29 @@ body[data-view=dream] { --link: var(--text); }
 .project-tabs { display: flex; border-radius: var(--radius); overflow: hidden; background: var(--bg); }
 .project-tabs button { min-height: var(--control); padding-inline: var(--space); border-radius: 0; font-weight: var(--strong); }
 .project-tabs span { font-weight: 400; margin-left: var(--tight); }
-:is(.details, .more, .halves) { display: grid; grid-template-columns: var(--halves); gap: var(--block) var(--gap); align-items: start; }
-:is(.idea, .facts, .more) dt { margin-bottom: var(--tight); }
-:is(.idea, .facts, .more) dd { max-width: var(--read); }
-.facts { display: grid; grid-template-columns: var(--halves); gap: var(--block); }
-.facts > div:has(dd > :nth-child(2), li) { grid-column: 1 / -1; }
+:is(.details, .halves) { display: grid; grid-template-columns: var(--halves); gap: var(--block) var(--gap); align-items: start; }
+.more { display: grid; gap: var(--block); }
+:is(.idea, .more) dt { margin-bottom: var(--tight); }
+:is(.idea, .more) dd { max-width: var(--read); }
+/* What it is, as small plates. They say something and do nothing, so they are lower than a button. */
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: var(--tight); margin-block: calc(-1 * var(--tight)); }
+.tags li { padding: var(--tight) var(--step); border-radius: var(--radius); background: var(--bg); }
 .pic { display: block; }
+/* Every picture has the corners of the tiles in the list. */
+:is(.pic, .fill figure, .detail-answer img, .c-art img) {
+  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut));
+}
 .cover-picture img { width: 100%; aspect-ratio: var(--ratio); max-height: 80svh; object-fit: cover; }
+/* Words on the left, pictures on the right (pictures.ts). One picture alone stays in sight beside a long text. */
+:is(.words, .beside) { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--block); min-width: 0; }
+.beside { align-self: stretch; gap: var(--step); }
+.beside .pictures:empty, .project > .pictures:empty { display: none; }
 @media (width >= 761px) {
-  .details[data-facts] { grid-template-rows: auto 1fr; }
-  .details[data-facts=left] :is(.idea, .facts), .details[data-facts=right] .idea { grid-column: 1; }
-  .details[data-facts] .cover-picture, .details[data-facts=right] .facts { grid-column: 2; }
-  .details[data-facts] .facts { grid-row: 2; }
-  .details[data-facts=left] .cover-picture, .details[data-facts=right] .idea { grid-row: 1 / span 2; }
+  .beside .cover-picture:not(:has(+ .pictures:not(:empty))) { position: sticky; top: calc(var(--control) + 2 * var(--space)); }
+  .details:not([data-beside]) .words { grid-column: 1 / -1; grid-template: auto 1fr / var(--halves); column-gap: var(--gap); }
+  .details:not([data-beside]) .facts { grid-area: 1 / 2 / span 2; }
+  .details:not([data-beside]) .more { grid-column: 1; }
+  .details:not([data-beside]) .beside { display: none; }
 }
 /* The wall: rows from edge to edge, each as high as its pictures need. Only where a row would be higher
    than the window is something cut away, the same at the top and at the bottom. --between is the one gap. */
@@ -160,7 +173,7 @@ body[data-view=dream] { --link: var(--text); }
 .picture-row { display: flex; align-items: flex-start; gap: var(--between); }
 .picture-row > * { flex: calc(10 * var(--ratio)) 1 0; min-width: 0; }
 .picture-row img { width: 100%; aspect-ratio: var(--ratio); max-height: 80svh; object-fit: cover; }
-@media (width >= 761px) { .picture-row.tall { width: calc(50% - var(--gap) / 2); } .picture-row.tall img { max-height: 120svh; } }
+@media (width >= 761px) { .picture-row.tall { width: calc(50% - var(--gap) / 2); } .beside .picture-row.tall { width: auto; } .picture-row.tall img { max-height: 120svh; } }
 
 /* A band of the page has its own ground, from edge to edge. Dark is private: what only the artists and the
    art team read. */
@@ -173,7 +186,11 @@ body[data-view=dream] { --link: var(--text); }
 body[data-view=dream] #app:has(.inside:not([hidden])) { padding-bottom: 0; }
 .inside { margin-top: var(--space); padding-bottom: calc(var(--band) + var(--foot, 0px)); }
 .inside > dl, .inside > .chat-message:first-of-type { margin-top: var(--space); }
-.inside dl > div, .chat-message, .chat-form { display: grid; grid-template-columns: var(--split); gap: var(--tight) var(--gap); border-top: 1px solid var(--line); padding-block: var(--inset); }
+/* What is short and has a name is a list of rows: the facts, the private answers, the messages. */
+.facts > div, .inside dl > div, .chat-message, .chat-form { display: grid; grid-template-columns: var(--split); gap: var(--tight) var(--gap); border-top: 1px solid var(--line); padding-block: var(--inset); }
+/* In half a page the names take a quarter, and no column of their own where that gets narrow. */
+.facts > div { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); column-gap: var(--block); }
+@media (width < 1000px) { .facts > div { grid-template-columns: minmax(0, 1fr); } }
 .inside dd, .chat-message-body { max-width: var(--read); }
 .sums { border-collapse: collapse; width: 100%; }
 .sums td { vertical-align: top; }
@@ -190,6 +207,9 @@ body[data-view=dream] #app:has(.inside:not([hidden])) { padding-bottom: 0; }
   .project-page, .project { gap: var(--space); }
   .project-header { grid-template-columns: minmax(0, 1fr); }
   .project-tabs, .project-tabs button { flex: 1; }
+  :is(.words, .beside) { display: contents; }
+  .words .project-header { order: -2; }
+  .beside .cover-picture { order: -1; }
   .pictures { --between: var(--tight); }
   body[data-view=dream] #app:not(:has(.inside:not([hidden]))) { padding-bottom: calc(var(--foot, 0px) + var(--band)); }
   .chat-message-author { display: inline; margin-right: var(--step); }
@@ -377,7 +397,7 @@ main.narrow { padding: var(--gap); }
 .review-table :is(a, select, textarea, input, button) { scroll-margin-top: calc(3 * var(--control)); }
 .c-num { text-align: right; font-variant-numeric: tabular-nums; }
 .c-art a { display: grid; grid-template-columns: var(--thumb) minmax(0, 1fr); gap: var(--step); align-items: center; }
-.c-art :is(img, .noimg) { width: var(--thumb); height: var(--thumb); object-fit: cover; background: var(--dune); }
+.c-art :is(img, .noimg) { --cut: 4px; width: var(--thumb); height: var(--thumb); object-fit: cover; background: var(--dune); }
 .c-art .muted { display: block; }
 .c-art :is(strong, .muted), .c-latest a, .c-kind > span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .c-latest a { text-decoration: underline 1px; text-underline-offset: 3px; }
