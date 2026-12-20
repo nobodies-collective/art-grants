@@ -1,17 +1,21 @@
-/* Title and maker, wall, then two quiet columns of text. */
+/* The same words in the same type as on its card in the list: title, kind, intro. Then the wall and
+   two quiet columns of text. One size for all of it; weight and tone make the order. */
+body[data-view=dream] { --body: 14px; --small: var(--body); line-height: 1.4; }
+body[data-view=dream] :is(h2, h3, h4, h5, h6, dt, .project-tabs a, .project-tabs [aria-pressed=true], p a, .file-list a, .detail-answer a, .chat-message-body a) { color: var(--text); }
+.project-title { font: inherit; font-weight: var(--strong); letter-spacing: inherit; }
+.project-intro { margin-top: var(--step); max-width: 70ch; }
 .project-page, .project { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--block); }
-.project-meta { margin-top: var(--step); color: var(--muted); }
+.project-meta { color: var(--muted); }
 .private-notice { margin-top: var(--space); }
 .project-tabs { display: flex; gap: var(--block); margin-top: var(--step); font-size: var(--small); color: var(--muted); }
-.project-tabs > * { display: grid; place-items: center; height: var(--control); border-radius: 0; border-bottom: 2px solid transparent; }
-.project-tabs [aria-pressed=true] { border-color: currentColor; color: var(--accent); font-weight: var(--strong); }
-.project-tabs a { margin-left: auto; color: var(--accent); }
+.project-tabs > * { display: grid; place-items: center; height: var(--control); }
+.project-tabs [aria-pressed=true] { font-weight: var(--strong); }
+.project-tabs a { margin-left: auto; }
 .details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--block) var(--gap); }
 .details dl { display: grid; align-content: start; gap: var(--block); }
-.details dt { margin-bottom: var(--step); }
+.details dt { margin-bottom: 4px; }
 .details dd { max-width: 70ch; }
 .inside { margin-top: var(--block); }
-.inside h2 { color: var(--text); }
 .inside dl { margin-top: var(--space); }
 .inside dl > div, .chat-message, .chat-form {
   display: grid; grid-template-columns: var(--split); gap: 4px var(--gap);
@@ -25,9 +29,9 @@
 
 /* A single print keeps its own dimensions. Never enlarge it just to fill the wall. */
 .pictures { display: grid; gap: var(--step); }
-.picture-row { display: flex; gap: inherit; justify-content: center; background: var(--mat); }
+.picture-row { display: flex; gap: inherit; justify-content: center; background: var(--bg); }
 .pic { display: grid; place-items: center; user-select: none; cursor: zoom-in; min-width: 0; }
-.pictures > .pic { background: var(--mat); }
+.pictures > .pic { background: var(--bg); }
 .pictures > .pic img { max-height: min(52svh, 560px); }
 .picture-row .pic { flex: calc(10 * var(--ratio)) 1 0; aspect-ratio: var(--ratio); max-width: calc(var(--ratio) * min(78svh, var(--limit))); }
 .picture-row img { width: 100%; height: 100%; min-height: 0; object-fit: scale-down; }
@@ -55,7 +59,6 @@
   .project-page, .project { gap: var(--space); }
   .project-tabs { justify-content: space-between; gap: var(--step); }
   .project-tabs > * { flex: 1 1 auto; }
-  .project-meta { font-size: var(--small); }
   .details, .inside dl > div, .chat-message, .chat-form { grid-template-columns: minmax(0, 1fr); }
   .pictures { gap: 4px; }
   .chat-bottom { display: grid; }
@@ -68,38 +71,46 @@ body:is([data-view=login], [data-view=verify], [data-view=missing]) {
   background: var(--bg) url("ground.jpg") center top / cover no-repeat fixed;
 }
 
-/* The list: a collage from edge to edge, with the controls floating over it. One size of type. */
-body[data-view=season] { background: var(--mat); --body: 14px; --small: var(--body); line-height: 1.4; }
-body[data-view=season] #app { width: auto; padding-bottom: 0; }
-.bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: var(--step); padding: var(--space); pointer-events: none; }
-.bar > *, .controls > * { pointer-events: auto; }
-.site, .apply, .bar .page-links { display: flex; align-items: center; gap: var(--space); min-height: var(--control); padding-inline: 12px; background: var(--bg); color: var(--text); border-radius: var(--radius); white-space: nowrap; }
-.site h1 { font: inherit; font-weight: var(--strong); letter-spacing: inherit; }
-.bar .page-links { margin-left: auto; }
-.apply { margin-left: auto; font-weight: var(--strong); }
-.apply + .page-links { margin-left: 0; }
+/* The menu: small plates on the page, the same on every page. On the list and on an artwork it stays
+   when the page scrolls and the cards pass under it, softened so the letters on top stay clear. */
+.bar {
+  --type: 14px;
+  display: flex; flex-wrap: wrap; gap: var(--step); padding: var(--space); margin-inline: calc(50% - 50vw);
+  font-size: var(--type); line-height: 1.4; pointer-events: none;
+}
+body:is([data-view=home], [data-view=dream]) .bar { position: sticky; top: 0; z-index: 2; }
+.bar > *, .controls > *, .steps > * { pointer-events: auto; }
+.plate { display: flex; align-items: center; gap: var(--space); min-height: var(--control); padding-inline: 12px; color: var(--text); border-radius: var(--radius); white-space: nowrap; }
+.plate, .bar :is(input, select, .views) { border: 0; background-color: rgb(250 245 238 / 80%); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.bar ::placeholder { color: color-mix(in oklab, var(--text) 85%, var(--bg)); }
+.bar .name { font: inherit; font-weight: var(--strong); letter-spacing: inherit; }
+.bar .primary { font-size: inherit; }
+.apply { font-weight: var(--strong); }
+.steps { display: flex; gap: var(--step); }
 .bar .on-phone { display: none; }
+
+/* The list: a collage from edge to edge. One size of type. */
+body[data-view=home] { --body: 14px; --small: var(--body); line-height: 1.4; }
+body[data-view=home] #app { width: auto; padding-bottom: 0; }
+main:not(.layout) { padding-top: var(--space); }
 .controls { flex: 1 1 560px; }
+#find { flex-basis: 200px; }
 .controls, #new-dream { display: flex; flex-wrap: wrap; gap: var(--step); }
-.controls > *, #new-dream input { border: 0; background-color: var(--bg); }
 .controls input { flex: 1; min-width: 120px; }
 .controls select { width: 148px; }
-.controls :is(input, select):focus, #new-dream input:focus { border-bottom: 3px solid var(--accent); }
 #new-dream { flex: 1 0 100%; order: 2; }
 #new-error { flex-basis: 100%; padding: 4px 12px; background: var(--bg); border-radius: var(--radius); }
-.year-filters, .views { display: flex; border-radius: var(--radius); overflow: hidden; }
-.year-filters a, .views button { display: grid; place-items: center; flex: 1 1 auto; height: var(--control); border-radius: 0; }
-.year-filters a { padding-inline: 12px; }
+.views { display: flex; border-radius: var(--radius); overflow: hidden; }
+.views button { display: grid; place-items: center; flex: 1 1 auto; height: var(--control); border-radius: 0; }
 .views button { width: var(--control); }
 .views svg { width: 16px; height: 16px; fill: currentColor; }
-.views button:focus-visible { border-bottom: 3px solid var(--accent); }
-.year-filters [aria-current], .views [aria-pressed=true] { color: var(--bg); background-color: var(--text); }
+.views [aria-pressed=true] { color: var(--bg); background-color: var(--text); }
 /* A window too narrow for one row keeps the names on the first and the controls on the second. */
 @media (max-width: 1100px) { .controls { order: 1; flex-basis: 100%; } }
 @media (max-width: 1320px) { .bar:has(#logout) .controls { order: 1; flex-basis: 100%; } }
-/* The tiles in the first row reach up behind the menu; their picture or text starts below it (client/views.ts). */
-.layout { margin-top: calc(-1 * var(--menu)); }
-.empty { grid-column: 1 / -1; padding: var(--menu) 28px; }
+@media (min-width: 761px) { .bar #find { order: 0; flex-basis: 160px; } }
+.bar > .page-links { margin-left: auto; }
+.empty { grid-column: 1 / -1; padding: 0 28px var(--space); }
 
 /* Each tile stands on a colour from its own picture (shared/tone.ts). Its corners are cut at 45
    degrees, so a small diamond of the page shows where four tiles meet. */
@@ -122,6 +133,11 @@ body[data-view=season] #app { width: auto; padding-bottom: 0; }
 .card-content { flex: 1; min-width: 0; padding: 12px var(--space) var(--space); }
 .card-content h2 { color: inherit; line-height: inherit; }
 .kind { color: var(--muted); }
+.kind span + span::before { content: " · "; }
+/* Your own come first and say so in a mark of the tile's own ink. */
+.own .kind { padding-top: 3px; }
+.own .kind span:first-child { padding: 1px 6px; margin-right: 6px; border-radius: var(--radius); background: var(--text); color: var(--bg); font-weight: var(--strong); white-space: nowrap; }
+.own .kind span:nth-child(2)::before { content: none; }
 .card-text { margin-top: var(--step); }
 .card-content .card-text { -webkit-line-clamp: 3; }
 .card-content > * { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -135,38 +151,42 @@ body[data-view=season] #app { width: auto; padding-bottom: 0; }
 /* Without a picture the colour takes its place, so the titles in a row stay on one line. */
 .proposals:is([data-view=large], [data-view=medium], [data-view=small]) .proposal-card:not(:has(.card-thumb))::before { content: ""; flex: none; aspect-ratio: 4 / 3; }
 .proposals[data-view=small] .proposal-card:not(:has(.card-thumb))::before { aspect-ratio: 1; }
-.proposals:is([data-view=large], [data-view=medium]) .top { --shape: 75%; }
-.proposals[data-view=small] .top { --shape: 100%; }
-.proposals:is([data-view=large], [data-view=medium], [data-view=small]) .top:not(:has(.card-thumb))::before,
-.proposals:is([data-view=large], [data-view=medium], [data-view=small]) .top .card-thumb { aspect-ratio: auto; padding-top: calc(var(--shape) + var(--menu)); }
-.proposals:is([data-view=cards], [data-view=list]) .top .card-content { padding-top: max(12px, var(--menu) + 4px); }
 .proposals[data-view=small] .card-text { display: none; }
+.proposals[data-view=small] .kind { -webkit-line-clamp: 3; }
+.proposals[data-view=small] .kind span:last-child { display: block; }
+.proposals[data-view=small] .kind span:last-child::before { content: none; }
 .proposals[data-view=small] .card-thumb { aspect-ratio: 1; }
 .proposals[data-view=small] .card-content { padding: 10px 12px 12px; }
 .proposals[data-view=list] { grid-template-columns: minmax(0, 1fr); }
 .proposals[data-view=list] .proposal-card { min-height: 56px; }
 .proposals[data-view=list] .card-thumb { width: 84px; }
-.proposals[data-view=list] .card-content { display: grid; grid-template-columns: 2fr 3fr 160px; align-content: center; align-items: center; gap: var(--space); padding-block: var(--step); }
+.proposals[data-view=list] .card-content { display: grid; grid-template-columns: 2fr 3fr 250px; align-content: center; align-items: center; gap: var(--space); padding-block: var(--step); }
 .proposals[data-view=list] .card-content:only-child { margin-left: 84px; }
 .proposals[data-view=list] .card-text { margin: 0; -webkit-line-clamp: 1; grid-area: 1 / 2; }
 .proposals[data-view=list] .kind { grid-area: 1 / 3; text-align: right; }
 /* On a phone the whole menu floats at the bottom: the title opens the links, and the year, the
    order and the layout are menus of their own. */
 @media (max-width: 760px) {
-  body[data-view=season] { --body: 12px; }
+  body[data-view=home] { --body: 12px; }
   /* An iPhone zooms the page in when a field with smaller letters than this is tapped. */
   @supports (-webkit-touch-callout: none) { .bar :is(input, select):focus { font-size: 16px; } }
-  body[data-view=season] #app { padding-bottom: var(--foot); }
+  .bar { --type: 12px; padding: var(--step); }
+  body:is([data-view=home], [data-view=dream]) #app { padding-bottom: calc(var(--foot) + var(--pad, 0px)); }
+  body[data-view=dream] { --pad: 32px; }
   .bar .on-phone { display: flex; }
   .bar select.on-phone { display: block; }
-  .bar { position: fixed; inset: auto 0 0; padding: var(--step); }
+  body:is([data-view=home], [data-view=dream]) .bar { position: fixed; inset: auto 0 0; margin: 0; }
+  .steps { order: 3; flex: 1 0 100%; }
+  .steps > * { flex: 1 1 0; justify-content: center; }
   .controls { display: contents; }
-  .controls :is(.year-filters, .views) { display: none; }
+  .controls .views { display: none; }
   .site { position: relative; padding-right: 30px; order: 2; }
   .site .event { display: none; }
   .site button { position: absolute; inset: 0; width: 100%; border-radius: inherit; }
   .controls input { order: 2; flex: 1 1 calc(100% - 130px); min-width: 0; }
-  .controls select { order: 3; flex: 1 1 auto; width: auto; padding-left: 12px; }
+  .controls select { order: 3; flex: 1 1 0; width: 0; padding-inline: 10px 24px; text-overflow: ellipsis; background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%; }
+  .controls #event { flex-grow: 1.3; }
+  .controls #view { flex-grow: 0.9; }
   .apply, #new-dream { order: 1; flex: 1 0 100%; justify-content: center; }
   #new-dream { flex-wrap: nowrap; }
   #new-dream:has(#new-name) { flex-wrap: wrap; }
@@ -186,18 +206,15 @@ body[data-view=season] #app { width: auto; padding-bottom: 0; }
 }
 
 /* Sign-in, years and account */
-body:is([data-view=login], [data-view=verify], [data-view=missing]) .back-link { color: var(--text); }
 .narrow:not(.edit-page) { max-width: 448px; margin: clamp(32px, 12svh, 160px) auto; background: var(--paper); padding: var(--gap); }
 .narrow:not(.edit-page) p { margin-top: var(--space); }
 .auth .stack { margin-top: var(--block); }
 .auth .primary { justify-self: stretch; margin-top: var(--step); }
-.seasons { display: grid; gap: var(--block); }
-.season, .season-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space); }
-.season dl div { display: flex; gap: var(--step); }
+.season-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space); }
 .season-head form { flex-wrap: wrap; }
 .season-stats { color: var(--muted); }
 .panel { padding-top: var(--block); border-top: 1px solid var(--line); margin-top: var(--block); }
-.panel h2 { margin-bottom: var(--step); }
+.panel > h2 { margin-bottom: var(--step); }
 .panel .actions { margin-top: var(--space); }
 
 /* Admin */
@@ -230,10 +247,10 @@ body:is([data-view=login], [data-view=verify], [data-view=missing]) .back-link {
 .review-bar, .review-sort { display: grid; grid-template-columns: 112px 1fr 160px auto auto; gap: var(--step); margin-bottom: var(--step); }
 .review-bar > *, .review-sort > * { width: 100%; }
 .review-sort { display: none; }
-.count { display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; height: var(--control); background: var(--bg); font-size: var(--small); z-index: 2; }
+.count { display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; height: var(--control); background: var(--ground); font-size: var(--small); z-index: 2; }
 .review-table { table-layout: fixed; }
 .review-table :is(td, th) { padding: 10px 6px; line-height: 1.4; }
-.review-table th { position: sticky; top: var(--control); z-index: 1; background: var(--bg); padding-block: 0; }
+.review-table th { position: sticky; top: var(--control); z-index: 1; background: var(--ground); padding-block: 0; }
 .review-table th button { text-align: inherit; min-height: var(--control); }
 .review-table th[aria-sort] { color: var(--accent); }
 .review-table td { vertical-align: top; }
@@ -254,7 +271,6 @@ body:is([data-view=login], [data-view=verify], [data-view=missing]) .back-link {
 .c-art .muted, .c-latest a { display: block; }
 .plain-note { white-space: pre-line; }
 .publication { display: grid; place-items: center; height: var(--control); cursor: pointer; }
-.publication:focus-within { border-bottom: 3px solid var(--accent); }
 .review-table :is(select, textarea) { width: 100%; padding-inline: 6px; } .review-table select { padding-right: 20px; background-position: calc(100% - 11px) 50%, calc(100% - 6px) 50%; }
 .review-table textarea { resize: none; }
 .review-table [aria-invalid=true] { border-color: var(--danger); }

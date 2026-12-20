@@ -5,6 +5,7 @@
   --surface: #fff;
   --paper: rgb(250 245 238 / 96%);
   --mat: #efe7db;
+  --ground: #efe7db;
   --line: #ded4c8;
   --edge: #c6baac;
   --text: #2c2418;
@@ -34,7 +35,7 @@
 html { -webkit-text-size-adjust: 100%; }
 body {
   min-height: 100svh;
-  background: var(--bg);
+  background: var(--ground);
   color: var(--text);
   font: 400 var(--body)/1.5 "Inter", system-ui, sans-serif;
   overflow-wrap: anywhere;
@@ -54,12 +55,13 @@ img { display: block; max-width: 100%; height: auto; }
 .hint, .back, .form-error { font-size: var(--small); font-weight: 400; }
 .form-error { color: var(--danger); }
 :where(input, textarea, select, .editor-body, button, a) { scroll-margin-block: var(--control) calc(3 * var(--control)); }
+/* A click changes nothing on a field: no line, no border, only the caret. The signs below are for the keyboard alone. */
 :focus-visible { outline: none; }
-:is(a, button, .help):focus-visible, .file-button:focus-within, .check:focus-within, .proposal-card:focus-visible h2 {
+:is(a, button, .help):focus-visible, :is(.file-button, .check):has(:focus-visible), .proposal-card:focus-visible h2 {
   text-decoration: underline 3px; text-underline-offset: 4px;
 }
-:is(a, button):focus-visible img { opacity: 0.65; }
-:is(input, textarea, select, .editor-body):focus { border-color: var(--accent); }
+:is(a, button):focus-visible :is(img, svg) { opacity: 0.65; }
+html[data-keys] :is(select:focus, .publication:focus-within) { background-color: var(--mat); }
 
 /* Controls and actions */
 button, input, select, textarea { font: inherit; color: inherit; min-width: 0; max-width: 100%; border-radius: var(--radius); }
@@ -96,15 +98,9 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); f
 .file-list .link { margin-left: var(--step); }
 
 /* Page navigation */
-.page-top, .page-links, .page-actions, .login-bar {
-  display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--space); font-size: var(--small);
-}
-.page-top { padding-block: var(--block) var(--space); }
-.page-top, .page-links { color: var(--muted); }
-.back-link { margin-right: auto; }
-.back-link, .page-actions { color: var(--accent); font-weight: var(--strong); }
-.page-top a, .page-links a, .page-links button { display: flex; align-items: center; min-height: var(--control); }
-.page-links [aria-current] { color: var(--text); font-weight: var(--strong); }
+.login-bar { display: flex; align-items: center; flex-wrap: wrap; font-size: var(--small); }
+.page-links a, .page-links button { display: flex; align-items: center; min-height: var(--control); }
+.page-links [aria-current] { font-weight: var(--strong); }
 .login-bar { padding: var(--space); background: var(--surface); gap: var(--step) var(--space); }
 
 /* Writing and reading share a measure, including text from the editor. */
@@ -158,7 +154,7 @@ hr { border: 0; border-top: 1px solid var(--line); }
 .skip-save { justify-self: start; }
 .skip-save:not(:focus-visible) { position: absolute; clip-path: inset(50%); }
 .savebar {
-  position: sticky; bottom: 0; z-index: 3; background: var(--bg); border-top: 1px solid var(--line);
+  position: sticky; bottom: 0; z-index: 3; background: var(--ground); border-top: 1px solid var(--line);
   padding-block: 12px; margin-top: 32px;
 }
 .savebar .form-error { flex-basis: 100%; max-height: 28svh; overflow-y: auto; }
@@ -222,8 +218,6 @@ hr { border: 0; border-top: 1px solid var(--line); }
 }
 @media (max-width: 760px) {
   :root { --control: 44px; }
-  .page-top { padding-block: var(--step) 12px; }
-  .page-top:has(#logout) .page-links { order: 1; flex-basis: 100%; justify-content: space-between; }
   .row { flex-wrap: wrap; }
   .row > *, .row input, .actions > *, .savebar button, .tool, .login-bar button { flex: 1 1 auto; }
   .row input, .file-button, .budget-editor button, .savebar .hint, .q-foot .buttons { width: 100%; }
