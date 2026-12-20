@@ -243,7 +243,8 @@ main:not(.layout) { padding-top: var(--space); }
 
 /* Each tile stands on a colour from its own picture (shared/tone.ts). Its corners are cut at 45
    degrees, so a small diamond of the page shows where four tiles meet. */
-.proposals { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+/* Two beside each other on a phone, and one more for every 190 px the window grows. */
+.proposals { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(50%, 190px), 1fr)); }
 .proposal-card {
   --muted: color-mix(in oklab, var(--text) 78%, var(--bg));
   --cut: 8px;
@@ -329,8 +330,6 @@ main:not(.layout) { padding-top: var(--space); }
   .bar:has([aria-expanded=true]) .page-links { display: grid; gap: 0; padding-block: 4px; }
   .proposal-card { --cut: 6px; }
   .card-content { padding: 12px; }
-  .proposals[data-view=grid] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .proposals[data-view=grid] .card-content { padding: 8px; }
   .proposals[data-view] .intro { grid-column: 1 / -1; }
   .proposals[data-view] .intro .card-content { padding: 20px; }
   .proposals[data-view=list] .card-content { grid-template-columns: minmax(0, 1fr); gap: 0; }
