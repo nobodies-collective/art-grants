@@ -236,7 +236,6 @@ main:not(.layout) { padding-top: var(--space); }
 .intro.proposal-card::after { content: none; }
 .proposals[data-view] .intro.proposal-card { min-height: 0; }
 .proposals .intro .card-content > * { display: block; overflow: visible; }
-.intro p + p { margin-top: var(--step); }
 .intro a { color: inherit; text-decoration: underline 1px; text-underline-offset: 3px; }
 .proposals[data-view] .intro.proposal-card:not(:has(.card-thumb))::before { content: none; }
 .proposals:is([data-view=medium], [data-view=small]) .intro { grid-column: span 2; }
