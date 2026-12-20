@@ -58,7 +58,7 @@ img { display: block; max-width: 100%; height: auto; }
 :is(a, button, .help):focus-visible, :is(.file-button, .check):has(:focus-visible), .proposal-card:focus-visible h2 {
   text-decoration: underline 3px; text-underline-offset: 4px;
 }
-:is(a, button):focus-visible :is(img, svg) { opacity: 0.65; }
+html[data-keys] :is(a, button):focus-visible :is(img, svg) { opacity: 0.65; }
 html[data-keys] :is(select:focus, .publication:focus-within) { background-color: var(--mat); }
 
 /* Controls and actions */
