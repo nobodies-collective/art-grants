@@ -148,7 +148,7 @@ body[data-view=dream] { --link: var(--text); }
 :is(.idea, .more) dt { margin-bottom: var(--tight); }
 :is(.idea, .more) dd { max-width: var(--read); }
 /* What it is, as small plates. They say something and do nothing, so they are lower than a button. */
-.tags { list-style: none; display: flex; flex-wrap: wrap; gap: var(--tight); margin-block: calc(-1 * var(--tight)); }
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: var(--tight); }
 .tags li { padding: var(--tight) var(--step); border-radius: var(--radius); background: var(--bg); }
 .pic { display: block; }
 /* Every picture has the corners of the tiles in the list. */
@@ -192,7 +192,11 @@ body[data-view=dream] #app:has(.inside:not([hidden])) { padding-bottom: 0; }
 .facts > div, .inside dl > div, .chat-message, .chat-form { display: grid; grid-template-columns: var(--split); gap: var(--tight) var(--gap); border-top: 1px solid var(--line); padding-block: var(--inset); }
 /* In half a page the names take a quarter, and no column of their own where that gets narrow. */
 .facts > div { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); column-gap: var(--block); }
-@media (width < 1000px) { .facts > div { grid-template-columns: minmax(0, 1fr); } }
+/* What comes after the last row is as far away as after anything else. */
+.facts > div:last-child { padding-bottom: 0; }
+/* Beside its name a plate reaches up, so its word stands on the same line; under it, it keeps its distance. */
+.facts .tags { margin-top: calc(-1 * var(--tight)); }
+@media (width < 1000px) { .facts > div { grid-template-columns: minmax(0, 1fr); } .facts .tags { margin-top: var(--tight); } }
 .inside dd, .chat-message-body { max-width: var(--read); }
 .sums { border-collapse: collapse; width: 100%; }
 .sums td { vertical-align: top; }
