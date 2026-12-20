@@ -2,7 +2,6 @@
 :root {
   color-scheme: light;
   --bg: #faf5ee;
-  --surface: #fff;
   --paper: rgb(250 245 238 / 96%);
   --mat: #efe7db;
   --ground: #efe7db;
@@ -22,8 +21,10 @@
   --block: 24px;
   --control: 42px;
   --radius: 4px;
-  /* One size of type on every page; weight and tone make the order. */
+  /* One size of type for everything that is read; weight and tone make the order. */
   --body: 14px;
+  /* Only the name of a page and of its sections is larger. */
+  --head: 22px;
   --strong: 600;
 }
 
@@ -66,7 +67,7 @@ button, input, select, textarea { font: inherit; color: inherit; min-width: 0; m
 :where(button) { cursor: pointer; border: 0; background: none; }
 button:disabled { opacity: 0.55; cursor: default; }
 :where(input:not([type=checkbox],[type=file]), select, textarea, .primary, .secondary, .danger) {
-  height: var(--control); padding-inline: 12px; border: 1px solid var(--edge); background-color: var(--surface);
+  height: var(--control); padding-inline: 12px; border: 0; background-color: var(--bg);
 }
 ::placeholder { color: var(--muted); opacity: 1; }
 /* one arrow for every menu, the same in every browser, with room round it */
@@ -82,8 +83,9 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); f
   display: inline-flex; align-items: center; justify-content: center; justify-self: start;
   border-radius: var(--radius); font-weight: var(--strong); white-space: nowrap; padding-inline: var(--space);
 }
-.primary { background: var(--accent); border-color: var(--accent); color: white; }
-.danger { background: none; border-color: var(--danger); color: var(--danger); }
+.primary { background: var(--accent); color: white; }
+:is(.secondary, .danger) { background: none; border: 1px solid var(--edge); }
+.danger { border-color: var(--danger); color: var(--danger); }
 .link { min-height: var(--control); }
 .link:disabled { text-decoration: none; }
 .row, .actions, .buttons, .savebar { display: flex; align-items: center; gap: var(--step); }
@@ -99,7 +101,7 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); f
 .login-bar { display: flex; align-items: center; flex-wrap: wrap; }
 .page-links a, .page-links button { display: flex; align-items: center; min-height: var(--control); }
 .page-links [aria-current] { font-weight: var(--strong); }
-.login-bar { padding: var(--space); background: var(--surface); gap: var(--step) var(--space); }
+.login-bar { padding: var(--space); background: var(--bg); gap: var(--step) var(--space); }
 
 /* Writing and reading share a measure, including text from the editor. */
 :is(.editor-body, .detail-answer, .chat-message-body) > * + * { margin-top: 1em; }
@@ -109,7 +111,7 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); f
 .editor-body .ProseMirror-selectednode { background: var(--mat); }
 .ProseMirror-hideselection *::selection { background: transparent; }
 .ProseMirror-hideselection { caret-color: transparent; }
-:is(.editor-body, .detail-answer, .chat-message-body) :is(ul, ol), .form-error ul { padding-left: 1.4em; }
+:is(.editor-body, .detail-answer, .chat-message-body) :is(ul, ol):not(.file-list), .form-error ul { padding-left: 1.4em; }
 blockquote { border-left: 2px solid var(--edge); padding-left: var(--space); color: var(--muted); }
 pre { white-space: pre-wrap; }
 hr { border: 0; border-top: 1px solid var(--line); }
