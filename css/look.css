@@ -71,7 +71,6 @@ body[data-view=edit] #app { padding-bottom: 0; }
 .fill { gap: 32px; }
 .fill-top { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--block) var(--gap); align-items: start; }
 .fill-card { grid-column: 2; grid-row: 1 / span 2; }
-.fill-card .hint { margin-top: var(--step); }
 .fill-head, .slots { display: grid; align-content: start; gap: var(--step); }
 .slots { gap: var(--block); }
 .fill-head > .hint { margin-top: 0; }
@@ -110,7 +109,6 @@ body[data-view=edit] #app { padding-bottom: 0; }
 .fill .wall figure [data-alt] { position: absolute; left: 4px; bottom: 4px; width: calc(100% - 8px); margin: 0; min-height: 28px; padding-block: 4px; background-color: rgb(250 245 238 / 80%); }
 .fill .add-picture { position: relative; display: grid; place-content: center; gap: 4px; justify-items: center; text-align: center; flex: 1 1 130px; width: auto; min-height: 180px; margin: 0; color: var(--muted); cursor: pointer; }
 .add-picture strong { color: var(--text); }
-.done .add-picture .first { display: none; }
 .fill .done .add-picture { min-height: 120px; background-color: color-mix(in oklab, var(--bg) 50%, var(--ground)); }
 :is(.add-picture, .add-file) input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .fill .add-file { position: relative; display: block; color: var(--muted); font-weight: 400; cursor: pointer; }
@@ -139,6 +137,7 @@ body[data-view=edit] #app { padding-bottom: 0; }
   position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--step);
   margin-inline: calc(50% - 50vw); padding: var(--step) var(--space) var(--space); background: var(--ground);
 }
+.fillbar .room { flex: 1; }
 .fillbar .asking { flex: 1 1 320px; white-space: normal; display: block; padding-block: 10px; }
 .fillbar .form-error { flex: 1 0 100%; white-space: normal; display: block; padding-block: 10px; background-color: var(--bg); }
 .fillbar .form-error[hidden] { display: none; }
@@ -167,7 +166,8 @@ body[data-view=edit] #app { padding-bottom: 0; }
   .wall figure { flex-basis: calc(var(--ratio) * 95px); }
   .fillbar { padding: var(--step); }
   .fillbar .asking { order: -1; flex-basis: 100%; }
-  .gems, .asking.resting { display: none; }
+  .fillbar .room { display: none; }
+  .gems { display: none; }
   .fillbar button:is(.primary, .secondary) { flex: 1 1 auto; }
 }
 
@@ -231,10 +231,12 @@ main:not(.layout) { padding-top: var(--space); }
   background-image: linear-gradient(135deg, var(--corner)), linear-gradient(225deg, var(--corner)), linear-gradient(315deg, var(--corner)), linear-gradient(45deg, var(--corner));
   background-position: 0 0, 100% 0, 100% 100%, 0 100%;
 }
-/* The first tile says what this is, in ink instead of a colour from a picture. */
-.intro { --bg: #2c2418; --text: #faf5ee; }
+/* The first tile says what this is. It has the colour of the page, so it reads as the page and not as an artwork. */
+.intro.proposal-card { background: none; color: var(--text); }
+.intro.proposal-card::after { content: none; }
+.proposals[data-view] .intro.proposal-card { min-height: 0; }
 .proposals .intro .card-content > * { display: block; overflow: visible; }
-.intro p { margin-top: var(--step); }
+.intro p + p { margin-top: var(--step); }
 .intro a { color: inherit; text-decoration: underline 1px; text-underline-offset: 3px; }
 .proposals[data-view] .intro.proposal-card:not(:has(.card-thumb))::before { content: none; }
 .proposals:is([data-view=medium], [data-view=small]) .intro { grid-column: span 2; }
