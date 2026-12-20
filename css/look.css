@@ -91,7 +91,7 @@ body[data-view=edit] #app { padding-bottom: 0; }
 .fill-top { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--block) var(--gap); align-items: start; }
 .fill-card h3 { margin-bottom: 6px; }
 .fill-card .proposals { grid-template-columns: minmax(0, 1fr); }
-.fill-card .proposals[data-view] .card-text { display: -webkit-box; }
+.fill-card .proposals[data-view] .proposal-card:not(.own) :is(.kind, .card-text) { display: -webkit-box; }
 .slots { display: grid; align-content: start; gap: var(--block); }
 .slot { display: grid; align-content: start; min-width: 0; }
 .slot > label { font-weight: var(--strong); }
@@ -288,10 +288,8 @@ main:not(.layout) { padding-top: var(--space); }
 .proposals[data-view=grid] .card-thumb { width: 100%; aspect-ratio: 1; }
 /* Without a picture the colour takes its place, so the titles in a row stay on one line. */
 .proposals[data-view=grid] .proposal-card:not(:has(.card-thumb))::before { content: ""; flex: none; aspect-ratio: 1; }
-.proposals[data-view=grid] .card-text { display: none; }
-.proposals[data-view=grid] .kind { -webkit-line-clamp: 3; }
-.proposals[data-view=grid] .kind span:last-child { display: block; }
-.proposals[data-view=grid] .kind span:last-child::before { content: none; }
+/* The grid is for looking: only the name, and on your own what state they are in. The lines say the rest. */
+.proposals[data-view=grid] :is(.card-text, .proposal-card:not(.own) .kind, .own .kind span:nth-child(n + 3)) { display: none; }
 .proposals[data-view=grid] .card-content { padding: 10px 12px 12px; }
 .proposals[data-view=list] { grid-template-columns: minmax(0, 1fr); }
 .proposals[data-view=list] .proposal-card { min-height: 56px; }
