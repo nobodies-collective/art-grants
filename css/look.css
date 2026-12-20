@@ -27,9 +27,9 @@ body:is([data-view=home], [data-view=dream]) .bar { position: sticky; top: 0; }
 .page-links :is(a, button) { display: flex; align-items: center; min-height: var(--control); padding-inline: var(--inset); border-radius: 0; }
 .page-links [aria-current] { font-weight: var(--strong); }
 /* With nothing to search for, the links still stand at the right. */
-.bar:not(:has(.controls)) .page-links { margin-left: auto; }
+.bar:not(:has(.controls)) .apply, .bar:not(:has(.controls, .apply)) .page-links { margin-left: auto; }
 .turn { display: none; flex: 1 0 100%; height: 0; margin-top: calc(-1 * var(--step)); }
-[data-fold="0"] #menu, [data-fold="0"] .page-links > a[target], .bar:not([data-fold="0"]) .site { display: none; }
+[data-fold="0"] #menu, .bar:not([data-fold="0"]) .site { display: none; }
 [data-fold="2"] .turn { display: block; }
 .bar:not([data-fold="0"]) .page-links { display: none; position: absolute; top: calc(100% - var(--step)); left: var(--space); min-width: 200px; padding-block: var(--tight); background: var(--bg); }
 .bar:not([data-fold="0"]) #menu[aria-expanded=true] + .page-links { display: grid; }
@@ -52,8 +52,8 @@ body:is([data-view=home], [data-view=dream]) .bar { position: sticky; top: 0; }
   .controls #event { flex: 1.4 1 90px; }
   .apply { padding-inline: var(--inset); }
 }
-/* No room for both beside the name; the list has the button too. */
-@media (width < 350px) { .bar:has(#find) .apply { display: none; } }
+/* Beside an artwork there is one row; the button is on the list. */
+@media (width < 761px) { body[data-view=dream] .apply { display: none; } }
 
 /* Only while a typography is being tried (trial.ts). */
 .trial { position: fixed; left: var(--space); bottom: var(--space); z-index: 5; }
