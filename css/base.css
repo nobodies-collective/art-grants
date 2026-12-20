@@ -21,10 +21,12 @@
   --danger: #ac2919;
   --plate: color-mix(in srgb, var(--cream) 80%, transparent);
 
-  /* One size for what is read, a larger one for the name of a page and of its sections. */
+  /* One size for what is read, a larger one for the name of a page and of its sections, and one between for
+     the preamble of an artwork. */
   --body: 14px;
   --small: 12px;
   --head: 22px;
+  --lead: clamp(18px, 16px + .4vw, 22px);
   --strong: 600;
   --heavy: 700;
   --read: 70ch;

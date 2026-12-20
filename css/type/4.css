@@ -1,29 +1,4 @@
-/* Afterimage · Redaction 50 has twenty steps to the em. */
-@import url("/fonts/type/redaction/fonts.css");
-:root {
-  --body: 17px; --head: 40px; --small: 14px;
-  --strong: 620; --heavy: 700; --read: 34em;
-}
-body { font-weight: 415; line-height: 1.53; }
-.bar, .review, .hint, .kind, .card-text, .project-header .tags, .project-meta, time, .savebar { font-size: var(--small); line-height: 1.4; }
-.review, .table, .budget, .budget-foot, .facts, .sums, time, input[type=number] { font-variant-numeric: tabular-nums; }
-.night { --strong: 580; font-weight: 380; }
-
-.bar .name, .c-art strong { font: 700 16px/1.2 "Redaction 20", Georgia, serif; }
-.idea dt, .more dt, .group h3, .fill #title { font: 700 20px/1.2 "Redaction 35", Georgia, serif; }
-.head, .card-content h2, .intro a { font: 700 20px/1.2 "Redaction 50", Georgia, serif; text-wrap: balance; }
-.head { font-size: var(--head); line-height: 1.1; letter-spacing: normal; }
-.project-header > :first-child { container-type: inline-size; }
-.project-title {
-  font-size: clamp(40px, round(down, 9.6cqi, 20px), 80px);
-  line-height: 1.05; margin: .025em 0 8px; text-box: trim-start cap alphabetic;
-}
-.words .project-title { font-size: clamp(32px, 9.5cqi, 50px); letter-spacing: -.012em; }
-.project-by, .slot .name:not(.head) { font-weight: var(--heavy); }
-.project-intro { margin-top: 13px; text-wrap: balance; }
-.intro p { line-height: 1.4; text-wrap: balance; }
-:is(.detail-answer, .chat-message-body, .editor-body) > * + * { margin-top: 13px; }
-.detail-answer :is(ul:not(.file-list), ol) li + li { margin-top: 6px; }
-[data-view=grid] h2 { font-size: var(--body); }
-[data-view=list] h2 { -webkit-line-clamp: unset; }
-.facts dt { font-size: var(--small); line-height: 26px; }
+/* HK Grotesk */
+@import url("/fonts/type/hk-grotesk/fonts.css");
+@import url("/css/type/set.css");
+:root { --face: "HK Grotesk"; --light: 400; --tight-name: -.03em; }

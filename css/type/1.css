@@ -1,30 +1,4 @@
-/* Register · Inter */
-:root {
-  --body: 16px; --head: 24px; --small: 14px;
-  --strong: 610; --heavy: 680; --read: 34em;
-}
-body { line-height: 1.5; font-optical-sizing: auto; }
-.bar, .review, .savebar, .hint, .kind, .card-text, .project-header .tags, .project-meta, time { font-size: var(--small); line-height: 1.4; }
-.review, .table, .budget, .budget-foot, .facts, .sums, time, input[type=number] { font-variant-numeric: tabular-nums; }
-.night { --strong: 570; font-weight: 370; }
-
-.head { line-height: 1.17; letter-spacing: -.025em; font-weight: 500; }
-.project-header > :first-child { container-type: inline-size; }
-.project-title {
-  font-size: clamp(40px, 22px + 5cqi, 78px); font-weight: 375; line-height: 1.03;
-  letter-spacing: -.027em; margin: 0 0 8px -.045em; text-box: trim-start cap alphabetic;
-}
-.words .project-title { font-size: clamp(32px, 10.1cqi, 56px); }
-.project-by { font-weight: var(--strong); }
-.project-intro, .intro p { font-size: 20px; letter-spacing: -.015em; line-height: 1.3; text-wrap: balance; }
-.project-intro { margin-top: 16px; }
-.idea dt, .more dt, .group h3 { font-weight: var(--heavy); letter-spacing: -.015em; }
-:is(.detail-answer, .chat-message-body, .editor-body) > * + * { margin-top: 12px; }
-.detail-answer :is(ul:not(.file-list), ol) li + li { margin-top: 6px; }
-
-.card-content h2 { font-size: clamp(16px, 1.5vw, 18px); font-weight: 520; line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
-[data-view=list] h2 { font-size: clamp(17px, 1.6vw, 20px); font-weight: 450; -webkit-line-clamp: unset; }
-.facts dt { font-size: var(--small); line-height: 24px; }
-.slot .name:not(.head) { font-weight: var(--heavy); }
-.fill #title { font-size: 20px; letter-spacing: -.025em; }
-.c-art strong { font-size: 15px; letter-spacing: -.015em; }
+/* Instrument Sans */
+@import url("/fonts/type/instrument-sans/fonts.css");
+@import url("/css/type/set.css");
+:root { --face: "Instrument Sans"; --light: 400; }
