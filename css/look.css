@@ -253,10 +253,9 @@ main:not(.layout) { padding-top: var(--space); }
 .own .kind span:first-child { padding: 1px 6px; margin-right: 6px; border-radius: var(--radius); background: var(--text); color: var(--bg); font-weight: var(--strong); white-space: nowrap; }
 .own .kind span:nth-child(2)::before { content: none; }
 .card-text { margin-top: var(--step); }
-.card-content .card-text { -webkit-line-clamp: 3; }
+.card-content .card-text { -webkit-line-clamp: 1; }
 .card-content > * { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .proposals[data-view=cards] .proposal-card { min-height: 156px; }
-.proposals[data-view=cards] .card-text { -webkit-line-clamp: 4; }
 .proposals[data-view=large] { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
 .proposals[data-view=medium] { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
 .proposals[data-view=small] { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
@@ -309,7 +308,6 @@ main:not(.layout) { padding-top: var(--space); }
   .proposal-card { --cut: 6px; }
   .card-content { padding: 12px; }
   .proposals[data-view=cards] .proposal-card { min-height: 112px; }
-  .proposals[data-view=cards] .card-text { -webkit-line-clamp: 3; }
   .proposals[data-view=medium] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .proposals[data-view=small] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .proposals[data-view=small] .card-content { padding: 8px; }
