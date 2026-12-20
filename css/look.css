@@ -175,6 +175,8 @@ body[data-view=dream] { --link: var(--text); }
 .picture-row img { width: 100%; aspect-ratio: var(--ratio); max-height: 80svh; object-fit: cover; }
 @media (width >= 761px) { .picture-row.tall { width: calc(50% - var(--gap) / 2); } .beside .picture-row.tall { width: auto; } .picture-row.tall img { max-height: 120svh; } }
 
+.proposed > h2 { margin-bottom: var(--step); }
+
 /* A band of the page has its own ground, from edge to edge. Dark is private: what only the artists and the
    art team read. */
 .band, .night { color: var(--text); border-image: conic-gradient(var(--ground) 0 0) fill 0 / 0 / 0 100vmax; padding-block: var(--band); }
@@ -206,7 +208,8 @@ body[data-view=dream] #app:has(.inside:not([hidden])) { padding-bottom: 0; }
 @media (width < 761px) {
   .project-page, .project { gap: var(--space); }
   .project-header { grid-template-columns: minmax(0, 1fr); }
-  .project-tabs, .project-tabs button { flex: 1; }
+  .project-tabs { flex: 1; }
+  .project-tabs button { flex: 1 1 auto; padding-inline: var(--step); white-space: nowrap; }
   :is(.words, .beside) { display: contents; }
   .words .project-header { order: -2; }
   .beside .cover-picture { order: -1; }
@@ -221,9 +224,8 @@ body[data-view=dream] #app:has(.inside:not([hidden])) { padding-bottom: 0; }
    The artwork's page with its answers missing. Every field is a plate with the question over it, and stays
    one while it is written in; what is optional is paler. A field grows with its text. It reaches a little
    outside the page, so what is written in it starts where the question does. */
-body[data-view=edit] { --out: calc(-1 * var(--inset)); }
 body[data-view=edit] #app { padding-bottom: 0; }
-.fill { gap: 0; }
+.fill { --out: calc(-1 * var(--inset)); gap: 0; }
 .band { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--block); }
 .band:first-of-type { padding-top: var(--step); }
 .slots { display: grid; align-content: start; gap: var(--block); min-width: 0; }
@@ -272,6 +274,8 @@ body[data-view=edit] #app { padding-bottom: 0; }
 .fill .pictures:empty { display: none; }
 .frame { position: relative; }
 .frame .cover { position: absolute; top: var(--tight); left: var(--tight); }
+/* Low enough that what can be done to it is in sight as well. */
+.frame img { max-height: 60svh; }
 .coming img { opacity: 0.4; }
 .pic-foot { display: flex; background: var(--bg); box-shadow: inset 0 -1px var(--rule); }
 .pic-foot .unit { background: none; }
