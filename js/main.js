@@ -38,7 +38,7 @@ var pe={one:"year",many:"years",One:"Year",Many:"Years"},Ae=["Installation","Art
           <p class="hint" role="status" id="image-status"></p>`)}
         <div class="details">
           <div class="slots">
-            ${te("description","Concept","What is it, and what is the idea behind it?",`<textarea id="description" name="description" data-limit="${2e4}" aria-required="true" aria-describedby="ask-description count-description">${r(s.descriptionMd)}</textarea>`)}
+            ${te("description","Concept","What is it, and what is the idea behind it? A few sentences are enough.",`<textarea id="description" name="description" data-limit="${2e4}" aria-required="true" aria-describedby="ask-description count-description">${r(s.descriptionMd)}</textarea>`)}
             ${D(H)}
           </div>
           <div class="slots">
