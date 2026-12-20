@@ -84,8 +84,7 @@ body:is([data-view=home], [data-view=dream]) .bar { position: sticky; top: 0; z-
 .plate, .bar :is(input, select, .views) { border: 0; background-color: rgb(250 245 238 / 80%); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .bar ::placeholder { color: color-mix(in oklab, var(--text) 85%, var(--bg)); }
 .bar .name { font: inherit; font-weight: var(--strong); letter-spacing: inherit; }
-.bar .primary { font-size: inherit; }
-.apply { font-weight: var(--strong); }
+.bar .primary { font-size: inherit; white-space: nowrap; }
 .steps { display: flex; gap: var(--step); }
 .bar .on-phone { display: none; }
 
@@ -94,22 +93,21 @@ body[data-view=home] { --body: 14px; --small: var(--body); line-height: 1.4; }
 body[data-view=home] #app { width: auto; padding-bottom: 0; }
 main:not(.layout) { padding-top: var(--space); }
 .controls { flex: 1 1 560px; }
-#find { flex-basis: 200px; }
-.controls, #new-dream { display: flex; flex-wrap: wrap; gap: var(--step); }
-.controls input { flex: 1; min-width: 120px; }
+#find { flex-basis: 160px; }
+.controls { display: flex; flex-wrap: wrap; gap: var(--step); }
+.controls input { flex: 1; min-width: 120px; text-overflow: ellipsis; }
 .controls select { width: 148px; }
-#new-dream { flex: 1 0 100%; order: 2; }
-#new-error { flex-basis: 100%; padding: 4px 12px; background: var(--bg); border-radius: var(--radius); }
 .views { display: flex; border-radius: var(--radius); overflow: hidden; }
 .views button { display: grid; place-items: center; flex: 1 1 auto; height: var(--control); border-radius: 0; }
 .views button { width: var(--control); }
 .views svg { width: 16px; height: 16px; fill: currentColor; }
 .views [aria-pressed=true] { color: var(--bg); background-color: var(--text); }
 /* A window too narrow for one row keeps the names on the first and the controls on the second. */
-@media (max-width: 1100px) { .controls { order: 1; flex-basis: 100%; } }
-@media (max-width: 1320px) { .bar:has(#logout) .controls { order: 1; flex-basis: 100%; } }
-@media (min-width: 761px) { .bar #find { order: 0; flex-basis: 160px; } }
-.bar > .page-links { margin-left: auto; }
+@media (max-width: 1180px) { .controls:not(#find) { order: 1; flex-basis: 100%; } }
+@media (max-width: 1420px) { .bar:has(#logout) .controls:not(#find) { order: 1; flex-basis: 100%; } }
+@media (max-width: 1180px) { .bar:has(#logout) #find { order: 1; flex-basis: 100%; } }
+.bar > .apply, .bar > .page-links { margin-left: auto; }
+.bar > .apply + .page-links { margin-left: 0; }
 .empty { grid-column: 1 / -1; padding: 0 28px var(--space); }
 
 /* Each tile stands on a colour from its own picture (shared/tone.ts). Its corners are cut at 45
@@ -187,10 +185,9 @@ main:not(.layout) { padding-top: var(--space); }
   .controls select { order: 3; flex: 1 1 0; width: 0; padding-inline: 10px 24px; text-overflow: ellipsis; background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%; }
   .controls #event { flex-grow: 1.3; }
   .controls #view { flex-grow: 0.9; }
-  .apply, #new-dream { order: 1; flex: 1 0 100%; justify-content: center; }
-  #new-dream { flex-wrap: nowrap; }
-  #new-dream:has(#new-name) { flex-wrap: wrap; }
-  #new-dream button { flex: none; }
+  .apply { order: 2; padding-inline: 12px; }
+  .bar:has(.apply) .controls input { flex-basis: calc(100% - 240px); }
+  .bar ::-webkit-search-cancel-button { display: none; }
   .bar .page-links { display: none; order: 0; flex: 1 0 100%; margin: 0; }
   .bar:has([aria-expanded=true]) .page-links { display: grid; gap: 0; padding-block: 4px; }
   .proposal-card { --cut: 6px; }
