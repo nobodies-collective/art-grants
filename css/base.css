@@ -128,15 +128,17 @@ hr { border: 0; border-top: 1px solid var(--line); }
 .savebar .form-error a { text-decoration: underline; }
 
 /* The questions of a year */
+.form-editor > h2 { margin-top: var(--block); }
+.form-editor > h2 + .questions { margin-top: var(--step); }
 .questions { margin-top: var(--block); list-style: none; }
 .q { position: relative; display: grid; gap: 4px var(--gap); border-top: 1px solid var(--line); padding-block: var(--space); cursor: pointer; }
-.q.open { border-color: var(--accent); cursor: default; }
+.q.open { cursor: default; }
 .q .q-open { position: absolute; top: 4px; right: 0; }
 .q-meta { color: var(--muted); }
 .q-add { margin-top: var(--space); }
 .q-line { display: flex; gap: var(--step); }
 .q-line input { flex: 1; }
-.q-line .f-limit { flex: 0 0 128px; }
+.q-line .f-limit { flex: 0 0 160px; }
 .q-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--step) var(--block); }
 .q-foot .buttons { margin-left: auto; column-gap: var(--space); }
 .check-help { display: inline-flex; align-items: center; }
