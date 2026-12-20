@@ -210,6 +210,13 @@ body[data-view=dream] #app:has(.inside:not([hidden])) { padding-bottom: 0; }
 .chat-message-author { display: block; font-weight: var(--strong); }
 .chat-message time, .chat-empty, .chat-message.log { color: var(--muted); }
 .chat-empty { margin-top: var(--space); }
+/* Under the private answers stands what has been done to it. What can be opened is underlined, like a link. */
+dl + #history { margin-top: var(--end); }
+#history > .hint { margin-bottom: var(--space); }
+summary { width: fit-content; cursor: pointer; list-style: none; text-decoration: underline 1px; text-underline-offset: 3px; }
+summary::-webkit-details-marker { display: none; }
+.rest > summary { padding-block: var(--inset); }
+summary ~ .hint { margin-top: var(--step); }
 .chat-form { margin-top: var(--space); }
 .chat-form label { font-weight: var(--strong); }
 .chat-form textarea { min-height: 120px; }

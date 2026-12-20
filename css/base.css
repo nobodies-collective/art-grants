@@ -143,7 +143,7 @@ select, .arrow {
 /* Only the keyboard changes anything: a line under the field, or under the words of what is pressed. */
 :focus, :focus-visible { outline: none; }
 [data-keys] :is(input, select, textarea, .editor-body):focus, [data-keys] :is(.unit, .cell):has(:focus) { box-shadow: inset 0 -2px var(--text); }
-[data-keys] :is(a, button):focus, [data-keys] :is(.file-button, .check, .choice, .add-file, .add-picture, .cell):has(> input:is([type=checkbox], [type=radio], [type=file]):focus), [data-keys] .proposal-card:focus h2 {
+[data-keys] :is(a, button, summary):focus, [data-keys] :is(.file-button, .check, .choice, .add-file, .add-picture, .cell):has(> input:is([type=checkbox], [type=radio], [type=file]):focus), [data-keys] .proposal-card:focus h2 {
   text-decoration: underline 3px; text-underline-offset: 4px;
 }
 [data-keys] :is(a, button):focus :is(img, svg) { opacity: 0.65; }

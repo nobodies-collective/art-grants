@@ -1,0 +1,29 @@
+# Every night: a file for each artwork on the site, so a link to it shows its name, intro and picture in a
+# chat. Artworks that are gone lose theirs. It can also be started by hand under Actions.
+# Comes from elsewhere-art (pages/previews.yml, scripts/previews.ts); change it there.
+name: Link previews
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: previews
+jobs:
+  previews:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: node .github/previews.mjs .
+      - name: Save what changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Link previews"
+          git push
+          # What a job pushes does not build the pages by itself.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds"
