@@ -129,7 +129,8 @@ body[data-view=home] #app { width: auto; padding-bottom: 0; }
 /* ---------- an artwork ----------
    Its first picture leads, then comes what is said about it beside the other pictures, and those that find no
    room there are a wall. */
-body[data-view=dream] { --link: var(--text); }
+/* Links here have the colour of the text they stand in, so the dark part names its own. */
+body[data-view=dream], body[data-view=dream] .night { --link: var(--text); }
 .project-page, .project { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--block); }
 .project-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space) var(--gap); align-items: start; }
 .project-by { margin-top: var(--tight); }
@@ -148,7 +149,7 @@ body[data-view=dream] { --link: var(--text); }
 :is(.idea, .more) dt { margin-bottom: var(--tight); }
 :is(.idea, .more) dd { max-width: var(--read); }
 /* What it is, as small plates. They say something and do nothing, so they are lower than a button. */
-.tags { list-style: none; display: flex; flex-wrap: wrap; gap: var(--tight); }
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: var(--tight); margin-top: var(--step); }
 .tags li { padding: var(--tight) var(--step); border-radius: var(--radius); background: var(--bg); }
 .pic { display: block; }
 /* Every picture has the corners of the tiles in the list. */
@@ -194,9 +195,7 @@ body[data-view=dream] #app:has(.inside:not([hidden])) { padding-bottom: 0; }
 .facts > div { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); column-gap: var(--block); }
 /* What comes after the last row is as far away as after anything else. */
 .facts > div:last-child { padding-bottom: 0; }
-/* Beside its name a plate reaches up, so its word stands on the same line; under it, it keeps its distance. */
-.facts .tags { margin-top: calc(-1 * var(--tight)); }
-@media (width < 1000px) { .facts > div { grid-template-columns: minmax(0, 1fr); } .facts .tags { margin-top: var(--tight); } }
+@media (width < 1000px) { .facts > div { grid-template-columns: minmax(0, 1fr); } }
 .inside dd, .chat-message-body { max-width: var(--read); }
 .sums { border-collapse: collapse; width: 100%; }
 .sums td { vertical-align: top; }
