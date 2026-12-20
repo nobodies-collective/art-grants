@@ -183,7 +183,7 @@ body[data-view=edit] #app { padding-bottom: 0; }
 }
 
 /* The event photograph stays behind login. */
-body:is([data-view=login], [data-view=verify], [data-view=missing]) {
+body[data-view=missing] {
   background: var(--bg) url("ground.jpg") center top / cover no-repeat fixed;
 }
 
@@ -194,7 +194,14 @@ body:is([data-view=login], [data-view=verify], [data-view=missing]) {
   display: flex; flex-wrap: wrap; gap: var(--step); padding: var(--space); margin-inline: calc(50% - 50vw);
   font-size: var(--type); line-height: 1.4; pointer-events: none;
 }
-body:is([data-view=home], [data-view=dream]) .bar { position: sticky; top: 0; z-index: 2; }
+.bar { position: relative; z-index: 2; }
+body:is([data-view=home], [data-view=dream]) .bar { position: sticky; top: 0; }
+/* Logging in: a panel that hangs from the menu, at its right end. */
+.login-panel { position: absolute; top: calc(100% - var(--step)); right: var(--space); width: min(400px, 100% - 2 * var(--space)); padding: var(--space); border-radius: var(--radius); background: var(--bg); line-height: 1.4; }
+.login-line { display: flex; align-items: center; gap: var(--step); }
+.login-line > :first-child { flex: 1; min-width: 0; }
+.bar .login-panel input { width: 100%; background-color: var(--ground); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.login-panel .link { justify-self: start; }
 .bar > *, .controls > *, .steps > * { pointer-events: auto; }
 .plate { display: flex; align-items: center; gap: var(--space); min-height: var(--control); padding-inline: 12px; color: var(--text); border-radius: var(--radius); white-space: nowrap; }
 .plate, .bar :is(input, select, .views) { border: 0; background-color: rgb(250 245 238 / 80%); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
@@ -295,6 +302,8 @@ main:not(.layout) { padding-top: var(--space); }
   /* Lines of text pass under it here, so it lets less through. */
   .plate, .bar :is(input, select, .views) { background-color: rgb(250 245 238 / 92%); }
   body:is([data-view=home], [data-view=dream]) .bar { position: fixed; inset: auto 0 0; margin: 0; }
+  .login-panel { right: var(--step); left: var(--step); width: auto; top: 100%; }
+  body:is([data-view=home], [data-view=dream]) .login-panel { top: auto; bottom: 100%; }
   .steps { order: 3; flex: 1 0 100%; }
   .bar:not(:has(input)) .steps { flex: 1; }
   .steps > * { flex: 1 1 0; justify-content: center; }
@@ -323,9 +332,6 @@ main:not(.layout) { padding-top: var(--space); }
 /* Sign-in, years and account */
 .narrow:not(.edit-page) { --bg: var(--ground); max-width: 448px; margin: clamp(32px, 12svh, 160px) auto; background: var(--paper); padding: var(--gap); }
 .narrow:not(.edit-page) p { margin-top: var(--space); }
-.auth .stack { margin-top: var(--block); }
-.auth .primary { justify-self: stretch; margin-top: var(--step); }
-.auth .link { justify-self: center; }
 .choose { display: flex; flex-wrap: wrap; gap: var(--step); }
 .call { display: flex; align-items: center; justify-content: space-between; gap: var(--space); }
 .days { display: grid; grid-template-columns: 1fr 1fr; gap: var(--step); margin-top: var(--space); }

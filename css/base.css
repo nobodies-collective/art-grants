@@ -98,13 +98,11 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); f
 .file-list .link { margin-left: var(--step); }
 
 /* Page navigation */
-.login-bar { display: flex; align-items: center; flex-wrap: wrap; }
 .page-links a, .page-links button { display: flex; align-items: center; min-height: var(--control); }
 /* Where you are stands out in the menu, so the page itself need not say it. */
 .bar .page-links { gap: 0; padding: 0; overflow: hidden; }
 .page-links :is(a, button) { padding-inline: 10px; }
 .page-links [aria-current] { font-weight: var(--strong); background: var(--text); color: var(--bg); }
-.login-bar { padding: var(--space); background: var(--bg); gap: var(--step) var(--space); }
 
 /* Writing and reading share a measure, including text from the editor. */
 :is(.editor-body, .detail-answer, .chat-message-body) > * + * { margin-top: 1em; }
@@ -172,7 +170,7 @@ hr { border: 0; border-top: 1px solid var(--line); }
 @media (max-width: 760px) {
   :root { --control: 44px; }
   .row { flex-wrap: wrap; }
-  .row > *, .row input, .actions > *, .savebar button, .login-bar button { flex: 1 1 auto; }
+  .row > *, .row input, .actions > *, .savebar button { flex: 1 1 auto; }
   .row input, .savebar .hint, .q-foot .buttons { width: 100%; }
   .q-foot .buttons { justify-content: space-between; }
   .q-line { flex-wrap: wrap; }
