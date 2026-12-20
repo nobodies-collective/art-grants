@@ -21,15 +21,19 @@
   --danger: #ac2919;
   --plate: color-mix(in srgb, var(--cream) 80%, transparent);
 
-  /* One size for what is read, a larger one for the name of a page and of its sections, and one between for
-     the preamble of an artwork. */
-  --body: 14px;
-  --small: 12px;
-  --head: 22px;
-  --lead: clamp(18px, 16px + .4vw, 22px);
+  /* One family in five sizes: what is read, the controls and what stands beside, a few words that open a
+     page, the preamble of an artwork, and the names of sections. The name of an artwork grows with its page
+     (look.css). The larger the letters, the lighter and the closer they stand. */
+  --small: 14px;
+  --body: 16px;
+  --large: 20px;
+  --lead: clamp(var(--large), 19px + 0.5vw, 26px);
+  --head: 24px;
   --strong: 600;
-  --heavy: 700;
-  --read: 70ch;
+  --medium: 500;
+  --close: -0.015em;
+  --closer: -0.025em;
+  --read: 34em;
 
   /* One page, two ways to divide it: in halves, or a name beside what it names. */
   --measure: 1200px;
@@ -67,7 +71,8 @@ body {
   min-height: 100svh;
   background: var(--ground);
   color: var(--text);
-  font: 400 var(--body)/1.4 "Inter", system-ui, sans-serif;
+  font: 400 var(--body)/1.5 "Instrument Sans", system-ui, sans-serif;
+  word-spacing: 0.03em;
   overflow-wrap: anywhere;
 }
 #app { width: min(var(--measure), 100% - 2 * var(--margin)); margin-inline: auto; padding-bottom: var(--end); }
@@ -75,7 +80,7 @@ main:not(.layout) { padding-top: var(--space); }
 
 /* Words */
 h1, h2, h3, h4, h5, h6, legend, dt { font: inherit; font-weight: var(--strong); }
-.head { font-size: var(--head); font-weight: var(--heavy); line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
+.head { font-size: var(--head); font-weight: var(--medium); line-height: 1.2; letter-spacing: var(--closer); text-wrap: balance; }
 strong, b { font-weight: var(--strong); }
 p, dd, li { text-wrap: pretty; }
 a { color: inherit; text-decoration: none; }
@@ -83,11 +88,15 @@ p a, .inline-link, .file-list a, .detail-answer a, .chat-message-body a, .editor
   color: var(--link, var(--accent)); text-decoration: underline 1px; text-underline-offset: 3px;
 }
 img { display: block; max-width: 100%; height: auto; }
-.num { font-variant-numeric: tabular-nums; text-align: right; }
+:is(.table, .budget, .budget-foot, .facts, .sums, time, input[type=number]) { font-variant-numeric: tabular-nums; }
+.num { text-align: right; }
 .muted, .hint, .back { color: var(--muted); }
 .hint { font-weight: 400; }
-:is(.editor-body, .detail-answer, .chat-message-body) > * + * { margin-top: 1em; }
+/* The controls and what stands beside the words. */
+.bar, .review, .savebar, .hint, .kind, .card-text, .tags, .project-meta, time { font-size: var(--small); line-height: 1.4; }
+:is(.editor-body, .detail-answer, .chat-message-body) > * + * { margin-top: var(--inset); }
 :is(.editor-body, .detail-answer, .chat-message-body) :is(ul, ol):not(.file-list, .tags) { padding-left: 1.4em; }
+:is(.editor-body, .detail-answer, .chat-message-body) :is(ul, ol):not(.file-list, .tags) > li + li { margin-top: var(--tight); }
 blockquote { border-left: 2px solid var(--edge); padding-left: var(--space); color: var(--muted); }
 pre { white-space: pre-wrap; }
 hr { border: 0; border-top: 1px solid var(--line); }

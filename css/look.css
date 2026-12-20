@@ -55,11 +55,6 @@ body:is([data-view=home], [data-view=dream]) .bar { position: sticky; top: 0; }
 /* Beside an artwork there is one row; the button is on the list. */
 @media (width < 761px) { body[data-view=dream] .apply { display: none; } }
 
-/* Only while a typography is being tried (trial.ts). */
-.trial { position: fixed; left: var(--space); bottom: var(--space); z-index: 5; }
-.trial button { font-weight: var(--strong); }
-@media (width < 761px) { .trial { inset: var(--step) var(--step) auto auto; } body:has(> .trial) { padding-top: calc(var(--control) + 2 * var(--step)); } }
-
 /* ---------- the list ----------
    A collage from edge to edge: two tiles beside each other on a phone, and one more for every 190 px the
    window grows. Each stands on a colour from its own picture (shared/tone.ts). Its corners are cut at 45
@@ -84,6 +79,7 @@ body[data-view=home] #app { width: auto; padding-bottom: 0; }
 .card-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) opacity(0.85); mix-blend-mode: luminosity; }
 .card-content { flex: 1; min-width: 0; }
 .card-content > * { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card-content h2 { font-size: clamp(var(--small), 1.3vw, 18px); font-weight: var(--medium); line-height: 1.2; letter-spacing: var(--close); text-wrap: balance; }
 .kind { color: var(--muted); }
 .kind span + span::before { content: " · "; }
 /* Your own come first and say so in a mark of the tile's own ink. */
@@ -102,6 +98,7 @@ body[data-view=home] #app { width: auto; padding-bottom: 0; }
 [data-view=list] .card-thumb { width: var(--thumb); }
 [data-view=list] .card-content { display: grid; grid-template-columns: 2fr 3fr 250px; align-items: center; gap: var(--space); padding: var(--step) var(--space); }
 [data-view=list] .card-content:only-child { margin-left: var(--thumb); }
+[data-view=list] h2 { font-size: clamp(var(--body), 1.5vw, var(--large)); -webkit-line-clamp: unset; }
 [data-view=list] .card-text { -webkit-line-clamp: 1; grid-area: 1 / 2; }
 [data-view=list] .kind { grid-area: 1 / 3; text-align: right; }
 /* The first tile says what this is. It has the colour of the page, so it reads as the page and not as an
@@ -110,7 +107,7 @@ body[data-view=home] #app { width: auto; padding-bottom: 0; }
 .proposals .intro { min-height: 0; background: none; }
 .proposals .intro::after { content: none; }
 .proposals .intro .card-content { display: block; margin: 0; padding: var(--inset) var(--in); }
-.intro p { display: block; max-width: var(--read); }
+.intro p { display: block; max-width: var(--read); font-size: var(--large); line-height: 1.3; letter-spacing: var(--close); text-wrap: balance; }
 .intro a { color: inherit; }
 .empty { grid-column: 1 / -1; padding: var(--inset) var(--in); }
 [data-view=grid] .intro { grid-column: span 2; }
@@ -120,7 +117,6 @@ body[data-view=home] #app { width: auto; padding-bottom: 0; }
   body[data-view=home] #app { padding-bottom: var(--foot, 0px); }
   .proposals { --in: calc(var(--step) + var(--inset)); }
   .proposals .intro .card-content, .empty { padding-block: var(--in); }
-  .proposal-card:not(.intro) { font-size: var(--small); }
   [data-view=list] .card-content { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 0; padding: var(--inset); }
   [data-view=list] .card-text { display: none; }
   [data-view=list] .kind { grid-area: auto; text-align: left; }
@@ -133,9 +129,15 @@ body[data-view=home] #app { width: auto; padding-bottom: 0; }
 body[data-view=dream], body[data-view=dream] .night { --link: var(--text); }
 .project-page, .project { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--block); }
 .project-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space) var(--gap); align-items: start; }
-.project-by { margin-top: var(--tight); }
+/* The name is as large as its column allows. Its capitals stand level with the top of a picture beside it, and
+   its first stem on the edge of the text below. */
+.project-header > :first-child { container-type: inline-size; }
+.project-title { font-size: clamp(40px, 22px + 5cqi, 78px); font-weight: 400; line-height: 1.03; letter-spacing: var(--closer); margin: 0 0 var(--step) -0.04em; text-box: trim-start cap alphabetic; }
+.words .project-title { font-size: clamp(32px, 10.1cqi, 56px); }
+.project-by { font-weight: var(--strong); }
 .project-meta { color: var(--muted); }
-.project-intro { max-width: 34em; margin-top: var(--space); font-size: var(--lead); line-height: 1.3; text-wrap: balance; }
+/* The intro of an artwork is its preamble. */
+.project-intro { max-width: var(--read); margin-top: var(--space); font-size: var(--lead); line-height: 1.3; letter-spacing: var(--close); text-wrap: balance; }
 .private-notice { margin-top: var(--space); }
 .project-side { display: flex; align-items: center; gap: var(--space); min-height: var(--control); }
 .eye { color: var(--muted); }
@@ -146,7 +148,7 @@ body[data-view=dream], body[data-view=dream] .night { --link: var(--text); }
 .project-tabs span { font-weight: 400; margin-left: var(--tight); }
 :is(.details, .halves) { display: grid; grid-template-columns: var(--halves); gap: var(--block) var(--gap); align-items: start; }
 .more { display: grid; gap: var(--block); }
-:is(.idea, .more) dt { margin-bottom: var(--tight); }
+:is(.idea, .more) dt { margin-bottom: var(--tight); letter-spacing: var(--close); }
 :is(.idea, .more) dd { max-width: var(--read); }
 /* What it is, as small plates. They say something and do nothing, so they are lower than a button. */
 .tags { list-style: none; display: flex; flex-wrap: wrap; gap: var(--tight); margin-top: var(--step); }
@@ -193,6 +195,8 @@ body[data-view=dream] #app:has(.inside:not([hidden])) { padding-bottom: 0; }
 .facts > div, .inside dl > div, .chat-message, .chat-form { display: grid; grid-template-columns: var(--split); gap: var(--tight) var(--gap); border-top: 1px solid var(--line); padding-block: var(--inset); }
 /* In half a page the names take a quarter, and no column of their own where that gets narrow. */
 .facts > div { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); column-gap: var(--block); }
+/* A name in small letters stands on the line of the answer beside it. */
+:is(.facts, .inside) dt { font-size: var(--small); line-height: calc(1.5 * var(--body)); }
 /* What comes after the last row is as far away as after anything else. */
 .facts > div:last-child { padding-bottom: 0; }
 @media (width < 1000px) { .facts > div { grid-template-columns: minmax(0, 1fr); } }
@@ -240,6 +244,7 @@ body[data-view=edit] #app { padding-bottom: 0; }
   border-radius: var(--radius); background-color: var(--bg); line-height: inherit;
 }
 .fill textarea { display: block; }
+.fill #title { font-size: var(--large); letter-spacing: var(--closer); }
 .fill select { padding-right: calc(2 * var(--inset) + var(--step)); }
 .fill :is(.editor-body, textarea[data-field]:not([data-short]), textarea[data-words], #description) { min-height: 64px; }
 .fill .strong { font-weight: var(--strong); }
@@ -402,7 +407,7 @@ main.narrow { padding: var(--gap); }
 .review-table th button { text-align: inherit; min-height: 32px; }
 .review-table th[aria-sort] { color: var(--accent); }
 .review-table :is(a, select, textarea, input, button) { scroll-margin-top: calc(3 * var(--control)); }
-.c-num { text-align: right; font-variant-numeric: tabular-nums; }
+.c-num { text-align: right; }
 .c-art a { display: grid; grid-template-columns: var(--thumb) minmax(0, 1fr); gap: var(--step); align-items: center; }
 .c-art :is(img, .noimg) { --cut: 4px; width: var(--thumb); height: var(--thumb); object-fit: cover; background: var(--dune); }
 .c-art .muted { display: block; }
