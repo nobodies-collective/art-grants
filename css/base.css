@@ -30,6 +30,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; scrollbar-width: none; }
 ::-webkit-scrollbar { display: none; }
 [hidden] { display: none !important; }
+.unseen { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   min-height: 100svh;
@@ -69,7 +70,7 @@ button:disabled { opacity: 0.55; cursor: default; }
 }
 ::placeholder { color: var(--muted); opacity: 1; }
 /* one arrow for every menu, the same in every browser, with room round it */
-select {
+select, .arrow {
   appearance: none; padding-right: 30px; background-repeat: no-repeat; background-size: 5px 5px;
   background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
   background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%;
@@ -98,7 +99,7 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); f
 .page-top, .page-links, .page-actions, .login-bar {
   display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--space); font-size: var(--small);
 }
-.page-top, .hero-header { padding-block: var(--block) var(--space); }
+.page-top { padding-block: var(--block) var(--space); }
 .page-top, .page-links { color: var(--muted); }
 .back-link { margin-right: auto; }
 .back-link, .page-actions { color: var(--accent); font-weight: var(--strong); }
@@ -221,7 +222,7 @@ hr { border: 0; border-top: 1px solid var(--line); }
 }
 @media (max-width: 760px) {
   :root { --control: 44px; }
-  .page-top, .hero-header { padding-block: var(--step) 12px; }
+  .page-top { padding-block: var(--step) 12px; }
   .page-top:has(#logout) .page-links { order: 1; flex-basis: 100%; justify-content: space-between; }
   .row { flex-wrap: wrap; }
   .row > *, .row input, .actions > *, .savebar button, .tool, .login-bar button { flex: 1 1 auto; }
