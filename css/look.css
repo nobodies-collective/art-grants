@@ -156,7 +156,9 @@ body[data-view=dream], body[data-view=dream] .night { --link: var(--text); }
 .eye svg { display: block; width: var(--icon); height: var(--icon); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 /* The two sides of a page stand at its top right, as plates like those of the menu. */
 .project-tabs { display: flex; border-radius: var(--radius); overflow: hidden; background: var(--bg); }
-.project-tabs button { min-height: var(--control); padding-inline: var(--space); border-radius: 0; font-weight: var(--strong); }
+.project-tabs :is(button, a) { min-height: var(--control); padding-inline: var(--space); border-radius: 0; font-weight: var(--strong); }
+.project-tabs a { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+.project-tabs a[aria-current] { background: var(--text); color: var(--bg); }
 .project-tabs span { font-weight: 400; margin-left: var(--tight); }
 :is(.details, .halves) { display: grid; grid-template-columns: var(--halves); gap: var(--block) var(--gap); align-items: start; }
 .more { display: grid; gap: var(--block); }
@@ -235,7 +237,7 @@ summary ~ .hint { margin-top: var(--step); }
   .project-page, .project { gap: var(--space); }
   .project-header { grid-template-columns: minmax(0, 1fr); }
   .project-tabs { flex: 1; }
-  .project-tabs button { flex: 1 1 auto; padding-inline: var(--step); white-space: nowrap; }
+  .project-tabs :is(button, a) { flex: 1 1 auto; padding-inline: var(--step); white-space: nowrap; }
   :is(.words, .beside) { display: contents; }
   .words .project-header { order: -2; }
   .beside .cover-picture { order: -1; }
@@ -407,6 +409,9 @@ main.narrow { padding: var(--gap); }
    Where there is room every artwork is one low row, with the names of the columns on top: their order and
    widths are in review.ts. Where there is not, a row has two lines or more, and each control says what it is. */
 .review { --field-line: transparent; container-type: inline-size; }
+:is(.review, .team-chat) > .project-tabs { width: fit-content; margin-bottom: var(--step); }
+@media (width < 761px) { :is(.review, .team-chat) > .project-tabs { width: auto; } }
+.team-chat > .hint { margin-block: var(--space); }
 .review-bar, .needs, .review-sort { display: grid; gap: var(--step); margin-bottom: var(--step); }
 .review-bar { grid-template-columns: 170px minmax(0, 1fr); }
 /* All that narrows the list down stands together, and looks the same when it is on. */
