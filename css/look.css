@@ -412,6 +412,8 @@ main.narrow { padding: var(--gap); }
 :is(.review, .team-chat) > .project-tabs { width: fit-content; margin-bottom: var(--step); }
 @media (width < 761px) { :is(.review, .team-chat) > .project-tabs { width: auto; } }
 .team-chat > .hint { margin-block: var(--space); }
+#chat-about { width: min(100%, 448px); }
+@media (width < 761px) { #chat-about { width: 100%; } }
 .review-bar, .needs, .review-sort { display: grid; gap: var(--step); margin-bottom: var(--step); }
 .review-bar { grid-template-columns: 170px minmax(0, 1fr); }
 /* All that narrows the list down stands together, and looks the same when it is on. */
@@ -436,7 +438,7 @@ main.narrow { padding: var(--gap); }
 .c-art :is(img, .noimg) { --cut: 4px; width: var(--thumb); height: var(--thumb); object-fit: cover; background: var(--dune); }
 .c-art .muted { display: block; }
 .c-art :is(strong, .muted), .c-latest a, .c-kind > span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.c-latest a { text-decoration: underline 1px; text-underline-offset: 3px; }
+:is(.c-latest, .c-chat) a { text-decoration: underline 1px; text-underline-offset: 3px; }
 .plain-note { white-space: pre-line; }
 .cell { display: flex; align-items: center; min-height: var(--low); border-radius: var(--radius); background: var(--bg); cursor: pointer; }
 .cell.still { background: none; cursor: auto; }
@@ -457,21 +459,21 @@ main.narrow { padding: var(--gap); }
   .review-table { --low: var(--control); }
   .review-table tr {
     display: grid; align-items: center; gap: var(--tight) var(--step); padding-block: var(--step); border-top: 1px solid var(--line);
-    grid-template: "art kind asks latest latest shown" "notes escort escort score decision decision" / minmax(0, 1fr) 112px 96px 92px 56px 96px;
+    grid-template: "art kind asks latest chat shown" "notes escort escort score decision decision" / minmax(0, 1fr) 112px 96px 132px 64px 96px;
   }
   .review-table td { display: block; min-width: 0; padding: 0; border: 0; }
   .review-table td:is(:empty, .c-date) { display: none; }
-  .c-art { grid-area: art; } .c-kind { grid-area: kind; } .c-num { grid-area: asks; } .c-latest { grid-area: latest; } .c-shown { grid-area: shown; }
+  .c-art { grid-area: art; } .c-kind { grid-area: kind; } .c-num { grid-area: asks; } .c-latest { grid-area: latest; } .c-chat { grid-area: chat; } .c-shown { grid-area: shown; }
   .c-notes { grid-area: notes; } .c-escort { grid-area: escort; } .c-score { grid-area: score; } .c-decision { grid-area: decision; }
   .cell { padding-left: var(--step); }
   .cell.still { gap: var(--step); padding: 0; }
   .c-shown .cell { gap: var(--step); justify-content: flex-end; padding: 0; }
-  .c-latest a { line-height: var(--control); }
+  :is(.c-latest, .c-chat) a { line-height: var(--control); }
 }
 @container (width < 700px) {
   .review-bar, .needs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .review-table tr { grid-template: "art art" "kind latest" "asks latest" "escort score" "notes notes" "decision shown" / minmax(0, 1fr) 140px; }
-  .review-table.bare tr { grid-template-areas: "art art" "kind latest" "asks shown"; }
+  .review-table tr { grid-template: "art art" "kind latest" "asks chat" "escort score" "notes notes" "decision shown" / minmax(0, 1fr) 140px; }
+  .review-table.bare tr { grid-template-areas: "art art" "kind latest" "asks chat" ". shown"; }
   .count .muted { display: none; }
   .c-num { text-align: left; }
   .review-table td:is(.c-kind, .c-num) { padding-left: calc(var(--thumb) + var(--step)); color: var(--muted); }
