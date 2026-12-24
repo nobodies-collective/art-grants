@@ -93,7 +93,7 @@ img { display: block; max-width: 100%; height: auto; }
 .muted, .hint, .back { color: var(--muted); }
 .hint { font-weight: 400; }
 /* The controls and what stands beside the words. */
-.bar, .review, .savebar, .hint, .kind, .card-text, .tags, time { font-size: var(--small); line-height: 1.4; }
+.bar, .review, .savebar, .project-tabs, #chat-about, .hint, .kind, .card-text, .tags, time { font-size: var(--small); line-height: 1.4; }
 :is(.editor-body, .detail-answer, .chat-message-body) > * + * { margin-top: var(--inset); }
 :is(.editor-body, .detail-answer, .chat-message-body) :is(ul, ol):not(.file-list, .tags) { padding-left: 1.4em; }
 :is(.editor-body, .detail-answer, .chat-message-body) :is(ul, ol):not(.file-list, .tags) > li + li { margin-top: var(--tight); }
